@@ -1,0 +1,194 @@
+[
+ {
+  "i": 0,
+  "text": "If the captain falls overboard, you're driving now.",
+  "start": 0.25,
+  "end": 3.165
+ },
+ {
+  "i": 1,
+  "text": "You might think: jump in after him.",
+  "start": 3.335,
+  "end": 5.306
+ },
+ {
+  "i": 2,
+  "text": "But it won't, because nobody's driving.",
+  "start": 5.476,
+  "end": 7.616
+ },
+ {
+  "i": 3,
+  "text": "You're still racing away.",
+  "start": 7.786,
+  "end": 9.099
+ },
+ {
+  "i": 4,
+  "text": "Pull the throttle lever back to the middle.",
+  "start": 9.269,
+  "end": 11.335
+ },
+ {
+  "i": 5,
+  "text": "It slows.",
+  "start": 11.505,
+  "end": 12.319
+ },
+ {
+  "i": 6,
+  "text": "But he's already hard to see.",
+  "start": 12.489,
+  "end": 13.978
+ },
+ {
+  "i": 7,
+  "text": "Throw him the orange ring.",
+  "start": 14.148,
+  "end": 15.575
+ },
+ {
+  "i": 8,
+  "text": "It floats and marks the spot.",
+  "start": 15.745,
+  "end": 17.307
+ },
+ {
+  "i": 9,
+  "text": "But you have to turn back.",
+  "start": 17.477,
+  "end": 18.754
+ },
+ {
+  "i": 10,
+  "text": "So you spin the wheel away from him.",
+  "start": 18.924,
+  "end": 20.76
+ },
+ {
+  "i": 11,
+  "text": "Wrong.",
+  "start": 20.93,
+  "end": 21.48
+ },
+ {
+  "i": 12,
+  "text": "That swings the propeller at him.",
+  "start": 21.752,
+  "end": 23.358
+ },
+ {
+  "i": 13,
+  "text": "Turn the wheel toward his side.",
+  "start": 23.528,
+  "end": 25.159
+ },
+ {
+  "i": 14,
+  "text": "The stern swings clear.",
+  "start": 25.329,
+  "end": 26.675
+ },
+ {
+  "i": 15,
+  "text": "But the waves keep hiding him.",
+  "start": 26.845,
+  "end": 28.54
+ },
+ {
+  "i": 16,
+  "text": "Press the button marked M O B.",
+  "start": 28.71,
+  "end": 30.4
+ },
+ {
+  "i": 17,
+  "text": "The screen saves his exact position.",
+  "start": 30.57,
+  "end": 32.569
+ },
+ {
+  "i": 18,
+  "text": "But nobody knows you need help.",
+  "start": 32.739,
+  "end": 34.452
+ },
+ {
+  "i": 19,
+  "text": "On the radio, lift the red flap.",
+  "start": 34.622,
+  "end": 36.498
+ },
+ {
+  "i": 20,
+  "text": "Hold the button for five seconds.",
+  "start": 36.668,
+  "end": 38.432
+ },
+ {
+  "i": 21,
+  "text": "It sends your position to every boat.",
+  "start": 38.602,
+  "end": 40.483
+ },
+ {
+  "i": 22,
+  "text": "Without a single word.",
+  "start": 40.653,
+  "end": 41.909
+ },
+ {
+  "i": 23,
+  "text": "Then say Mayday on channel sixteen.",
+  "start": 42.079,
+  "end": 44.253
+ },
+ {
+  "i": 24,
+  "text": "Now steer back, nose into the wind.",
+  "start": 44.423,
+  "end": 46.538
+ },
+ {
+  "i": 25,
+  "text": "Click the throttle into neutral.",
+  "start": 46.708,
+  "end": 48.456
+ },
+ {
+  "i": 26,
+  "text": "The boat coasts up to him.",
+  "start": 48.626,
+  "end": 50.027
+ },
+ {
+  "i": 27,
+  "text": "But the propeller is still dangerous.",
+  "start": 50.197,
+  "end": 52.13
+ },
+ {
+  "i": 28,
+  "text": "Turn the key off.",
+  "start": 52.299,
+  "end": 53.248
+ },
+ {
+  "i": 29,
+  "text": "Drop the ladder.",
+  "start": 53.418,
+  "end": 54.34
+ },
+ {
+  "i": 30,
+  "text": "He climbs aboard.",
+  "start": 54.51,
+  "end": 55.688
+ },
+ {
+  "i": 31,
+  "text": "Now you have rescued the captain.",
+  "start": 55.858,
+  "end": 57.608
+ }
+]
