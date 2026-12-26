@@ -77,7 +77,7 @@ const Stage: React.FC<{ctx: SceneCtx; top?: number; height?: number; scale?: num
         screen={s.screen}
         label={s.label ?? (model === 'card' ? ctx.brand : s.unit)}
         font={ctx.fontName}
-        scale={scale ?? 1}
+        scale={(scale ?? 1) * (s.scale ?? 1)}
         progress={progress ?? 1}
       />
     </div>
@@ -259,7 +259,7 @@ const CTA: React.FC<{ctx: SceneCtx}> = ({ctx}) => {
         </div>
       )}
       {items[1] && f >= localAt(ctx, items[1].at, 1, fps) && (
-        <div style={{position: 'absolute', top: L.v ? L.h * 0.585 : L.h * 0.84, left: L.w * 0.1, right: L.w * 0.1, padding: L.pillSize * 0.7, borderRadius: `${L.pillSize}px ${L.pillSize}px ${L.pillSize}px 6px`, background: '#fff', color: '#111', fontFamily: ctx.body, fontWeight: 800, fontSize: L.pillSize * 1.05, transform: `scale(${spring({frame: f - localAt(ctx, items[1].at, 1, fps), fps, config: {damping: 10}})})`, boxShadow: '0 20px 60px rgba(0,0,0,.4)'}}>
+        <div style={{position: 'absolute', top: L.v ? L.h * 0.585 : L.h * 0.84, left: L.w * 0.1, right: L.w * 0.1, padding: L.pillSize * 0.7, borderRadius: `${L.pillSize}px ${L.pillSize}px ${L.pillSize}px 6px`, background: '#fff', color: '#111', textAlign: 'center', whiteSpace: 'pre-line', fontFamily: ctx.body, fontWeight: 800, fontSize: L.pillSize * 1.05, transform: `scale(${spring({frame: f - localAt(ctx, items[1].at, 1, fps), fps, config: {damping: 10}})})`, boxShadow: '0 20px 60px rgba(0,0,0,.4)'}}>
           {items[1].text}
         </div>
       )}

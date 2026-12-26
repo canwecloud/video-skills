@@ -9,6 +9,7 @@ export const THEMES: Record<string, Theme> = {
   midnight: {a: '#4f46e5', b: '#06b6d4', c: '#a855f7', bg: '#05060f', accent: '#22d3ee', text: '#ffffff'},
   mint:     {a: '#22c55e', b: '#14b8a6', c: '#84cc16', bg: '#03140f', accent: '#facc15', text: '#ffffff'},
   royal:    {a: '#7c3aed', b: '#ec4899', c: '#f59e0b', bg: '#0d0221', accent: '#fbbf24', text: '#ffffff'},
+  sushi:    {a: '#2f3f8c', b: '#16204d', c: '#d4a24a', bg: '#060912', accent: '#f2c66d', text: '#ffffff'},
   fire:     {a: '#ef4444', b: '#f97316', c: '#facc15', bg: '#140404', accent: '#fde047', text: '#ffffff'},
 };
 

@@ -1,0 +1,31 @@
+{
+  "format": "short",
+  "duration": 25,
+  "theme": "sushi",
+  "background": "studio",
+  "fonts": {"head": "Poppins-ExtraBold", "body": "Poppins-Bold"},
+  "brand": "SUSHI PUSH POP",
+  "music": {"src": "music-voxel-revolution.mp3", "volume": 0.5, "duck": 1},
+  "captions": [
+    {"start": 4.6, "end": 8.2, "text": "The ultimate Japanese street food experience"},
+    {"start": 13.4, "end": 16.4, "text": "100% authentic Japanese flavors"},
+    {"start": 17.2, "end": 19.8, "text": "Grab yours today!"}
+  ],
+  "scenes": [
+    {"start": 0, "type": "hook", "title": "NEW *LAUNCH*", "subtitle": "Sushi like you've never seen it", "model": "pushpop",
+     "images": ["emoji-sparkles.png", "emoji-chopsticks.png"],
+     "items": [{"text": "Sushi Push Pop", "at": 1.2}, {"text": "Japanese Food", "at": 2.0}]},
+    {"start": 3.6, "type": "explain3d", "title": "Sushi *Push* Pop", "model": "pushpop",
+     "items": [{"text": "PUSH", "at": 4.6}, {"text": "POP", "at": 5.8}, {"text": "ENJOY", "at": 7.0}]},
+    {"start": 8.6, "type": "feature", "background": "aurora", "scale": 1.5, "title": "Fun To *Eat*", "subtitle": "Anywhere. Anytime.", "model": "image",
+     "images": ["product-cutout.png"],
+     "items": [{"text": "Convenient", "at": 9.6}, {"text": "Delicious", "at": 10.6}, {"text": "Fun to Eat", "at": 11.6}]},
+    {"start": 13.0, "type": "stat", "title": "Authentic *Japanese* Flavors", "value": 100, "unit": "%", "model": "image",
+     "images": ["emoji-sushi.png"],
+     "items": [{"text": "Real Sushi", "at": 14.4}, {"text": "Real Flavor", "at": 15.2}]},
+    {"start": 16.8, "type": "feature", "title": "Now *Available*", "model": "image", "scale": 1.55, "images": ["poster.jpg"],
+     "items": [{"text": "Push", "at": 17.6}, {"text": "Pop", "at": 18.2}, {"text": "Enjoy", "at": 18.8}]},
+    {"start": 20.2, "type": "cta", "theme": "sushi", "title": "Order *Now*", "subtitle": "SS Group · Lower Parel, Mumbai", "model": "card", "label": "SS GROUP", "modelColor": "#d4a24a",
+     "items": [{"text": "Call 8767367109", "at": 21.2}, {"text": "www.ssgrouponline.com\ninfo@ssgroupsonline.com", "at": 22.2}]}
+  ]
+}

@@ -80,7 +80,7 @@ Scene types: `hook`, `explain3d` (the 3D explanation: the model animates through
 3D models: `phone` (draws `screen.title` / `screen.lines` on its display), `shield` (the check
 mark builds in), `lock` (the shackle snaps shut), `globe`, `download`, `chip`, `cloud`,
 `battery` (fills up), `wifi` (bars pulse), `folder` (opens), `rocket`, `coin`, `card` (brand
-slab printed with `label`), and `image` (any transparent PNG as a thick 3D sticker). Any
+slab printed with `label`), `pushpop` (push-up snack tube: sushi rolls rise out of the printed sleeve), and `image` (any transparent PNG as a thick 3D sticker). Any
 `images` orbit the model as billboards.
 
 ## 4. Preview, then render

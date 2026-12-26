@@ -381,16 +381,158 @@ const Sticker: React.FC<ModelProps> = ({image}) => {
   );
 };
 
+
+/** Push-up snack tube: printed sleeve, side stick tube, and a stack of sushi rolls that rises out of the top with `progress`. */
+const PushPop: React.FC<ModelProps> = ({t, progress, label, font}) => {
+  const [l1, l2] = (label ?? 'SUSHI|PUSH POP').split('|');
+  const roll = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => {
+    const rr = (s: number, c: string) => {
+      g.fillStyle = c;
+      g.beginPath();
+      g.roundRect(x - s, y - s, s * 2, s * 2, s * 0.42);
+      g.fill();
+    };
+    rr(r, '#18221f');
+    rr(r * 0.84, '#f7f5ee');
+    rr(r * 0.36, '#8fbf4a');
+    rr(r * 0.27, '#f3a58c');
+  };
+  const sleeve = useCanvasTexture(2048, 1960, (g) => {
+    for (const ox of [0, 1024]) {
+      g.save();
+      g.translate(ox, 0);
+      g.beginPath();
+      g.rect(0, 0, 1024, 1960);
+      g.clip();
+      g.fillStyle = '#2f3f8c';
+      g.fillRect(0, 0, 1024, 1960);
+      g.fillStyle = '#f6cdb0';
+      g.beginPath();
+      g.ellipse(170, 120, 470, 640, 0.25, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#6fae4a';
+      g.beginPath();
+      g.ellipse(330, 210, 26, 110, -0.45, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#e8644f';
+      for (const [x, y, r] of [[120, 130, 26], [210, 830, 22], [300, 900, 16]]) {
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fill();
+      }
+      roll(g, 500, 600, 215);
+      g.textAlign = 'right';
+      g.textBaseline = 'alphabetic';
+      g.fillStyle = '#f5e6cf';
+      const px = Math.min(fit(g, l2 ?? '', (p) => `800 ${p}px '${font}'`, 140, 740), 140);
+      g.font = `800 ${px}px '${font}'`;
+      g.fillText(l1 ?? '', 880, 1130);
+      g.fillText(l2 ?? '', 880, 1130 + px * 1.05);
+      g.fillStyle = '#ef5b6b';
+      g.font = `700 62px '${font}'`;
+      g.fillText('JAPANESE FOOD', 880, 1130 + px * 1.05 + 95);
+      for (const x of [250, 512, 774]) roll(g, x, 1560, 82);
+      g.fillStyle = '#ffffff';
+      g.textAlign = 'center';
+      g.beginPath();
+      g.moveTo(512, 1700);
+      g.lineTo(552, 1748);
+      g.lineTo(472, 1748);
+      g.fill();
+      g.font = `700 66px '${font}'`;
+      g.fillText('PUSH UP', 512, 1840);
+      g.restore();
+    }
+  }, [l1, l2, font]);
+  const top = useCanvasTexture(512, 512, (g) => {
+    g.fillStyle = '#18221f';
+    g.fillRect(0, 0, 512, 512);
+    g.fillStyle = '#f7f5ee';
+    g.beginPath();
+    g.arc(256, 256, 226, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#e4e0d2';
+    for (let i = 0; i < 260; i++) {
+      const a = i * 2.399, r = 215 * Math.sqrt((i + 0.5) / 260);
+      g.beginPath();
+      g.ellipse(256 + Math.cos(a) * r, 256 + Math.sin(a) * r, 9, 5, a * 1.7, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = '#8fbf4a';
+    g.beginPath();
+    g.roundRect(166, 166, 180, 180, 60);
+    g.fill();
+    g.fillStyle = '#f08a6c';
+    g.beginPath();
+    g.roundRect(190, 190, 132, 132, 46);
+    g.fill();
+    g.strokeStyle = '#f9c3ae';
+    g.lineWidth = 7;
+    for (const d of [-26, 4, 34]) {
+      g.beginPath();
+      g.arc(256 - 70, 256 + d + 60, 110, -0.9, -0.2);
+      g.stroke();
+    }
+  }, []);
+  sleeve.wrapS = THREE.RepeatWrapping;
+  sleeve.offset.x = 0.25; // one printed panel faces the camera at rest
+  const p = Math.max(0, Math.min(1, progress));
+  const ease = 1 + 2.3 * Math.pow(p - 1, 3) + 1.3 * Math.pow(p - 1, 2); // ease-out-back: overshoots, then settles
+  const R = 0.5, H = 3.0, y0 = -1.95, PH = 0.4, N = 5;
+  const rise = ease * 1.1;
+  const pop = Math.max(0, Math.min(1, (p - 0.75) / 0.25));
+  return (
+    <group rotation={[0.3, 0, 0]} position={[0, -0.2, 0]} scale={0.98}>
+      <mesh position={[0, y0 + H / 2, 0]}>
+        <cylinderGeometry args={[R, R, H, 64, 1, true]} />
+        <meshPhysicalMaterial map={sleeve} side={THREE.DoubleSide} roughness={0.45} clearcoat={0.6} clearcoatRoughness={0.3} />
+      </mesh>
+      <mesh position={[0, y0 + H + 0.05, 0]}>
+        <cylinderGeometry args={[R + 0.02, R + 0.02, 0.1, 64, 1, true]} />
+        <meshPhysicalMaterial color="#ffffff" transparent opacity={0.45} roughness={0.2} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh position={[0, y0 - 0.05, 0]}>
+        <cylinderGeometry args={[R + 0.03, R + 0.03, 0.12, 64]} />
+        <Glossy color="#15171c" metal={0.2} rough={0.4} />
+      </mesh>
+      <group position={[R + 0.12, 0, 0]}>
+        <mesh position={[0, y0 + H / 2, 0]}>
+          <cylinderGeometry args={[0.085, 0.085, H + 0.1, 24]} />
+          <meshPhysicalMaterial color="#eef1f5" transparent opacity={0.6} roughness={0.5} />
+        </mesh>
+        {[y0 - 0.06, y0 + H + 0.14].map((y) => (
+          <mesh key={y} position={[0, y, 0]}>
+            <cylinderGeometry args={[0.1, 0.1, 0.16, 24]} />
+            <Glossy color="#15171c" metal={0.2} rough={0.4} />
+          </mesh>
+        ))}
+      </group>
+      {Array.from({length: N}, (_, i) => {
+        const isTop = i === N - 1;
+        const y = y0 + H - 0.08 - PH / 2 - (N - 1 - i) * (PH + 0.03) + rise + (isTop ? pop * 0.32 + Math.sin(t * 2.2) * 0.03 * pop : 0);
+        return (
+          <mesh key={i} position={[0, y, 0]} rotation={[isTop ? 0.55 * pop : 0, i * 0.9, 0]}>
+            <cylinderGeometry args={[R - 0.05, R - 0.05, PH, 48]} />
+            <meshStandardMaterial attach="material-0" color="#18221f" roughness={0.8} />
+            <meshStandardMaterial attach="material-1" map={top} roughness={0.7} />
+            <meshStandardMaterial attach="material-2" map={top} roughness={0.7} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
 export const MODELS: Record<string, React.FC<ModelProps>> = {
   phone: Phone, shield: Shield, lock: Lock, globe: Globe, download: Download, chip: Chip,
   cloud: Cloud, battery: Battery, wifi: Wifi, folder: Folder, rocket: Rocket, coin: Coin,
-  card: Card, image: Sticker,
+  card: Card, image: Sticker, pushpop: PushPop,
 };
 
 export const DEFAULT_COLORS: Record<string, string> = {
   phone: '#64748b', shield: '#22c55e', lock: '#fbbf24', globe: '#38bdf8', download: '#3b82f6', chip: '#a78bfa',
   cloud: '#f1f5f9', battery: '#22c55e', wifi: '#22d3ee', folder: '#fbbf24', rocket: '#ef4444', coin: '#fbbf24',
-  card: '#ff7a00', image: '#ffffff',
+  card: '#ff7a00', image: '#ffffff', pushpop: '#2f3f8c',
 };
 
 /** Image billboard used for orbiting stickers around the hero model. */

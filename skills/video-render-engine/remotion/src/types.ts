@@ -8,6 +8,7 @@ export type Scene = {
   badge?: string; // e.g. "१" for numbered features
   model?: string; // 3D model key, see three/Models.tsx
   modelColor?: string;
+  scale?: number; // model size multiplier (default 1); useful for tall product cutouts
   label?: string; // text printed on 'card' / 'coin' models (defaults to brand / unit)
   screen?: {title?: string; lines?: string[]}; // drawn on the 3D phone screen
   images?: string[]; // transparent PNG/SVG paths, orbit the 3D model

@@ -31,7 +31,8 @@ All times are **seconds on the voiceover timeline**. Asset paths are relative to
 | `badge` | all | round number badge above the title (`"१"`, `"२"`, `"1"`) |
 | `model` | most | 3D model key (SKILL.md); `image` = first entry in `images` as a 3D sticker |
 | `modelColor` | most | hex override |
-| `label` | card / coin | text printed on the model |
+| `scale` | most | model size multiplier (default 1); raise it for tall product cutouts or posters |
+| `label` | card / coin / pushpop | text printed on the model (`pushpop`: two lines split by `\|`) |
 | `screen` | phone | `{title, lines[]}` drawn on the phone display (≤ 4 lines, ≤ 14 chars each) |
 | `images` | most | transparent PNG/SVG that orbit the model |
 | `items` | hook / explain3d / feature / steps / stat / cta | `[{text, at}]`; `at` = the second the word is spoken |
@@ -50,4 +51,4 @@ All times are **seconds on the voiceover timeline**. Asset paths are relative to
 - **steps**: tutorial list; each step slides in at `at` and earlier steps get ✓.
 - **stat**: big counting number (price ₹, speed, battery %, storage GB).
 - **compare**: before/after or old-vs-new cards.
-- **cta**: brand card, a pulsing green button (`items[0]`) and a comment bubble (`items[1]`).
+- **cta**: brand card, a pulsing green button (`items[0]`) and a comment bubble (`items[1]`, `\n` breaks the line).

@@ -25,6 +25,7 @@ as a pattern interrupt, which helps viewers stay.
 | `midnight` | indigo, cyan | AI, futuristic, chips |
 | `neon` | aqua, purple, pink | gaming, Gen-Z topics |
 | `saffron` | saffron, coral, yellow | Indian festive, money, ₹ topics |
+| `sushi` | navy, gold | food and premium product launches |
 
 Change the theme every 1–2 scenes. The color shift works as a pattern interrupt, which helps
 viewers stay.
