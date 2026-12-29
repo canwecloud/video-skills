@@ -61,8 +61,8 @@ Word timestamps drive the captions and every animation cue.
 
 ## 7. Render
 
-Reuse the scene in `productions/0tech-ai/free-github-repos-reel/src` (bento grid, flat colours,
-rigged robot host, word-by-word captions). Use the project's real logo and real screenshots
+Reuse the scene in `productions/0tech-ai/2026-12-29-adobe-problem/src` (bento grid, flat colours,
+rigged robot host, word-by-word captions). Follow `references/motion-rules.md`. Use the project's real logo and real screenshots
 from its README. Render 1080x1920 at 120 fps, plus a 30 fps copy for Instagram.
 
 ## 8. Deliver
