@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Bunty - Explainer",
+    "file": "bunty.mp3",
+    "voice_id": "2I56yvR6ubAyIbBlNfn7",
+    "accent": "standard",
+    "language": "hi",
+    "description": "Building a business, brand, or product and need a real voice? Go for this.",
+    "category": "professional",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "use_speaker_boost": true,
+      "speed": 1.15
+    },
+    "seconds": 33.46
+  },
+  {
+    "name": "Samay - Clear Social Media Explainer",
+    "file": "samay.mp3",
+    "voice_id": "SgjhfihPlST9xrf1Z8gG",
+    "accent": "standard",
+    "language": "hi",
+    "description": "Samay’s voice is expressive, clear, and naturally engaging—perfect for tutorial reels, step-by-step guides, explainers, and educational social media content. His delivery style feels relatable yet informative, ideal for creators, educators, and brands building credibility on Social media With his clarity and energy, Samay makes even complex topics easy to follow and fun to listen to.",
+    "category": "professional",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "use_speaker_boost": true,
+      "speed": 1.15
+    },
+    "seconds": 43.05
+  },
+  {
+    "name": "Ketan M - Funny, Relatable Best Friend",
+    "file": "ketan-m.mp3",
+    "voice_id": "MSlUbyNmvjNnEAQL1ZAo",
+    "accent": "standard",
+    "language": "hi",
+    "description": "Natural, Conversational, Engaging — Ketan M switches between Hindi and English like the guy on your couch narrating his own bad day, a casual male tone with easy timing and a laugh that never feels forced. That bilingual ease drives Hinglish comedy skits, everyday rants, podcast banter, vlog voiceovers, and brand UGC meant to sound unscripted.",
+    "category": "professional",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.3,
+      "use_speaker_boost": true,
+      "speed": 1.15
+    },
+    "seconds": 32.0
+  }
+]
