@@ -1,0 +1,12 @@
+frames/
+overlay/
+__pycache__/
+audio/mix*.wav
+base.mp4
+motion/overlay.mov
+motion/node_modules/
+finish/cache/
+finish/stills/
+finish/*.mkv
+finish/__pycache__/
+audio/stems/

@@ -1,0 +1,5 @@
+// node overlay.cjs [frame,frame..]  -> overlay/%05d.png (transparent 1080x1920)
+const {chromium}=require("playwright"),fs=require("fs");(async()=>{const tl=JSON.parse(fs.readFileSync("timeline.json")),an={};for(const f of fs.readdirSync("frames").filter(f=>f.endsWith(".json")))Object.assign(an,JSON.parse(fs.readFileSync("frames/"+f)));
+const N=Math.ceil(tl.dur*tl.fps-1e-6),L=process.argv[2]?process.argv[2].split(",").map(Number):[...Array(N).keys()];fs.mkdirSync("overlay",{recursive:true});const b=await chromium.launch(),K=process.argv[2]?1:3;
+await Promise.all([...Array(K).keys()].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on("pageerror",e=>{console.error(String(e));process.exitCode=1});await p.goto("file://"+__dirname+"/overlay.html");await p.evaluate(async([t,a])=>{init(t,a);draw(0);await document.fonts.ready;await Promise.all([...document.fonts].map(f=>f.load()))},[tl,an]);
+for(let i=k;i<L.length;i+=K){await p.evaluate(f=>draw(f),L[i]);await p.screenshot({path:`overlay/${String(L[i]).padStart(5,"0")}.png`,omitBackground:true})}}));await b.close();console.log("overlay",L.length)})()

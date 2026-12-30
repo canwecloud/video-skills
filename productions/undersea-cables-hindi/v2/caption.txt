@@ -1,0 +1,18 @@
+ये reel आपके phone तक satellite से नहीं, समंदर की तली से आई है! 🌊📱
+
+दुनिया का करीब 99% international data undersea cables से गुज़रता है। गहरे समंदर में ये cable बस ~2 cm मोटी होती है।
+
+अंदर क्या है? 👇
+⚫ Plastic: पानी से बचाव
+🟠 Copper: repeaters की बिजली
+⚪ Steel: मज़बूती
+🔵 Glass fibre: बाल जितना पतला, यहीं light बनकर दौड़ता है आपका data
+
+हर साल करीब 150–200 बार cables खराब होती हैं, ज़्यादातर मछली के जाल और जहाज़ के anchor से। 🦈 Shark से नहीं!
+
+ये पहले पता था? Comment में बताओ 👇
+ऐसे ही राज़ के लिए follow करो @canwe.space
+
+(आंकड़े अंदाज़न हैं। Sources: TeleGeography, APNIC, ENISA. 3D animation है, असली footage नहीं)
+
+#underseacables #internet #submarinecable #blender3d #3danimation #techfacts #hinditech #techinhindi #cloudcomputing #networking #devops #canwespace #reelsindia
