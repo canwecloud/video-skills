@@ -25,7 +25,7 @@ const title = st.card('title', 920, 230, (x, w) => { /* draw text on a 2D canvas
 window.seek = t => { st.begin(); room.paint(0x2f66ff); title.at(540, 285); st.render() }
 ```
 
-Then `scripts/build.sh PATH/main.js`, and render with `skills/video-studio/ui-kit/render.cjs`.
+Then `scripts/build.sh PATH/main.js`, and render with `skills/video-studio/ui-kit/render.cjs`. Without a graphics card a 60 fps video takes about 30 minutes for 24 seconds, so check stills first and add `--frames DIR`: a stopped render then continues where it was.
 
 ## What is in it
 

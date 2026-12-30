@@ -59,16 +59,16 @@ export const smooth = (root, angle = .9) => root.traverse(o => {
 // ---- the studio
 export async function studio({ canvas, width = 1080, height = 1920, hdri, fov = 30, shift = 0, blur = 20, exposure = 1 }) {
   const W = width, H = height, R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
-  R.setPixelRatio(1); R.setSize(W, H, false); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = exposure; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.transmissionResolutionScale = .5
+  R.setPixelRatio(1); R.setSize(W, H, false); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = exposure; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.transmissionResolutionScale = .3
   const scene = new THREE.Scene(), room = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, W / H, .1, 60); cam.setViewOffset(W, H, 0, shift, W, H); scene.add(cam)
   const eq = await new EXRLoader().loadAsync(hdri); eq.mapping = THREE.EquirectangularReflectionMapping; const env = new THREE.PMREMGenerator(R).fromEquirectangular(eq).texture
   for (const s of [scene, room]) { s.environment = env; s.environmentIntensity = s === room ? .16 : .34 }
   // key : fill about 3 : 1, plus a rim that takes the colour of the room
   const lights = s => { const k = s === room ? .42 : 1, key = new THREE.DirectionalLight(0xffeedb, 2.5 * k), fill = new THREE.DirectionalLight(0xdbe6ff, .7 * k); key.position.set(-3.8, 6.5, 6); fill.position.set(5, 3, 6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -.0003; key.shadow.normalBias = .02; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 6, bottom: -3, near: 1, far: 24 }); s.add(key, fill); return key }
-  lights(scene); lights(room)
+  lights(scene); { const k = lights(room); k.shadow.autoUpdate = false; k.shadow.needsUpdate = true } // the room does not move
   const rims = [-1, 1].map(k => { const l = new THREE.PointLight(0xffffff, 26, 14); l.position.set(3.4 * k, 3.6, -1.6); scene.add(l); return l })
   // background: drawn at half size, then a round lens blur, so lamps become soft discs
-  const rt = () => new THREE.WebGLRenderTarget(W / 2, H / 2, { type: THREE.HalfFloatType, samples: 4 }), A = rt(), B = rt(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  const rt = () => new THREE.WebGLRenderTarget(W / 2, H / 2, { type: THREE.HalfFloatType, samples: 0 }), A = rt(), B = rt(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: { t: { value: A.texture }, r: { value: blur }, px: { value: new THREE.Vector2(2 / W, 2 / H) } }, depthTest: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: 'varying vec2 u;uniform sampler2D t;uniform float r;uniform vec2 px;void main(){vec3 c=vec3(0.);float w=0.;for(int i=0;i<72;i++){float f=float(i),q=sqrt((f+.5)/72.)*r,a=f*2.39996;vec3 s=min(texture2D(t,clamp(u+vec2(cos(a),sin(a))*q*px,0.,1.)).rgb,vec3(14.));float k=1.+dot(s,vec3(.33))*.5;c+=s*k;w+=k;}gl_FragColor=vec4(c/w,1.);}' })), qs = new THREE.Scene(), qc = new THREE.Camera(); qs.add(quad); quad.frustumCulled = false
   scene.background = B.texture
@@ -77,7 +77,7 @@ export async function studio({ canvas, width = 1080, height = 1920, hdri, fov = 
   const LAY = []
   function card(name, w, h, draw, { depth = 6, radius = 44, tint = 'rgba(14,20,38,.5)', kind = 'text' } = {}) {
     const k = PX(depth), g = new THREE.Group(), q = 2, c = document.createElement('canvas'); c.width = w * q; c.height = h * q; const x = c.getContext('2d'), map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8
-    const body = new THREE.Mesh(new RoundedBoxGeometry(w / k, h / k, .07, 8, .034), new THREE.MeshPhysicalMaterial({ transmission: 1, roughness: .2, ior: 1.45, thickness: .35, dispersion: 1.5, clearcoat: 1, clearcoatRoughness: .05, specularIntensity: 1, envMapIntensity: 1.3 }))
+    const body = new THREE.Mesh(new RoundedBoxGeometry(w / k, h / k, .07, 8, .034), new THREE.MeshPhysicalMaterial({ transmission: 1, roughness: .2, ior: 1.45, thickness: .35, clearcoat: 1, clearcoatRoughness: .05, specularIntensity: 1, envMapIntensity: 1.3 }))
     const s = new THREE.Shape(), a = w / k / 2, b = h / k / 2, r = radius / k; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b)
     body.geometry = new THREE.ExtrudeGeometry(s, { depth: .03, bevelEnabled: true, bevelSize: .016, bevelThickness: .016, bevelSegments: 6, curveSegments: 16 }); body.position.z = -.05
     const face = new THREE.Mesh(new THREE.PlaneGeometry(w / k, h / k), new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false, depthWrite: false })); face.position.z = .002; face.renderOrder = 5
