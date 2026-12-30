@@ -15,6 +15,6 @@ fx = [[0, "boom", .8], [.02, "slash", .4], [.72, "whoosh", .6], [at("put"), "who
   [claude - .05, "whoosh", .6], *[[claude + i * .09, "key", .3] for i in range(6)], [at("asks"), "ding", .7], [al, "key", .9], [al + .1, "sparkle", .5],
   [no - .03, "thud", .9], [at("no", 2) - .03, "thud", .9], [care, "warn", .6], [fake - .15, "whoosh", .6], [fake + .42, "slash", .8], [fake + .52, "slash", .8], [fake + .45, "boom", .7],
   [so - .05, "whoosh", .6], *[[deck - .1 + i * .085, "key", .7] for i in range(4)], [deck + .28, "send", .8], [at("send"), "ding", .8], [at("real") + .1, "sparkle", .5]]
-json.dump({"duration": END, "bpm": 124, "drums": [[0, at("this", 2) - .05], [zero, care - .02], [so, END]], "stop": [[at("this", 2) - .05, zero - .02], [care, fake - .1]], "music_db": -14, "sfx_db": -9,
+json.dump({"duration": END, "bpm": 124, "drums": [[0, at("this", 2) - .05], [zero, care - .02], [so, END]], "stop": [[at("this", 2) - .05, zero - .02], [care, fake - .1]], "music_db": -17, "sfx_db": -11, "clear": True,
   "sfx": [[round(max(a, 0), 2), b, c] for a, b, c in sorted(fx)]}, open("cues.json", "w"))
 print(END)

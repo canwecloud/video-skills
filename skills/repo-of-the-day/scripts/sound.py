@@ -8,6 +8,7 @@ cues.json: {"duration": s, "bpm": n, "drums": [[from, to], ...], "music_db": -10
             "sfx": [[time, name, gain], ...]}
 "ui:tick" and the other names in DIR play Bencho's interface sounds (video-studio/scripts/setup.sh ui-sounds).
 "mood": "dark" is a slow, tense bed for true stories ("drums" adds a heartbeat). "stop": [[from, to], ...] mutes the music.
+"clear": true keeps every word easy to hear: effects and music step back under the voice, and nothing is distorted.
 "drums": [] and "music_db": -90 give effects only.
 Writes music.wav, sfx.wav, mix.wav and prints the measured levels.
 """
@@ -108,8 +109,12 @@ if __name__ == '__main__':
     s *= 10 ** ((vl + c.get('sfx_db', -7) - level(s)) / 20)
     f = lp(np.abs(v), 5); d = np.clip(f / (np.percentile(f, 75) + 1e-9), 0, 1)
     m *= 1.25 - .5 * d; m -= .45 * d * lp(hp(m, 1200), 4500)      # duck, and clear the speech band while the voice speaks
+    clear = c.get('clear')
+    if clear:                                                     # voice first: effects and music step back while words are spoken
+        g = np.convolve(d, np.ones(int(.06 * SR)) / int(.06 * SR), 'same'); g = np.clip(g * 1.6, 0, 1)
+        s = s * (1 - .45 * g); s -= .6 * g * lp(hp(s, 900), 6000); m *= 1 - .3 * g
     for x, y in c.get('stop', []): t = np.arange(N) / SR; m *= 1 - np.clip((t - x) / .04, 0, 1) * np.clip((y - t) / .12, 0, 1)
     fade = np.minimum(1, (N - np.arange(N)) / (.5 * SR))
-    save(a.out + '/music.wav', m * fade); save(a.out + '/sfx.wav', s * fade); save(a.out + '/pre.wav', np.tanh((v + m + s) * .8) * fade)
+    save(a.out + '/music.wav', m * fade); save(a.out + '/sfx.wav', s * fade); save(a.out + '/pre.wav', ((v + m + s) * .9 / max(1, np.abs(v + m + s).max()) if clear else np.tanh((v + m + s) * .8)) * fade)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', a.out + '/pre.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), a.out + '/mix.wav'], check=True); os.remove(a.out + '/pre.wav')
     print(f"music {level(m)-vl:+.1f} dB, effects {level(s)-vl:+.1f} dB relative to voice; {len(c['sfx'])/c['duration']*10:.1f} effects per 10 s")
