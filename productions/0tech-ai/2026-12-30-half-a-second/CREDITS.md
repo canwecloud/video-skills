@@ -1,0 +1,4 @@
+- 3D engine: Fern Style Kit by zesh (@zeshflow), MIT, with our own tech scenes. three.js, MIT.
+- Fonts: Archivo Black, Special Elite (SIL OFL), DejaVu Sans Mono.
+- Voice: Cartesia, Sagar. Music and effects: made in code, `skills/repo-of-the-day/scripts/sound.py`.
+- Facts: `sources.md`.

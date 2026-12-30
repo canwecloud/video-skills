@@ -1,0 +1,10 @@
+A login was half a second slow. That is how one of the worst Linux backdoors ever was found. 👀
+
+March 2024: Andres Freund saw SSH taking 0.8 s and not 0.3 s. He dug, and found a hidden back door inside XZ Utils 5.6.0 and 5.6.1.
+
+The name on the code, Jia Tan, had helped the project for more than two years. Nobody has proved who that was.
+
+Would you have noticed half a second? 👇
+Follow @0tech.ai for more true tech stories.
+
+#linux #cybersecurity #opensource #hacking #techstory

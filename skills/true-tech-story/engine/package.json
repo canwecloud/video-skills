@@ -1,0 +1,2 @@
+{ "name": "true-tech-story-engine", "version": "1.0.0", "private": true, "type": "module",
+  "dependencies": { "@fontsource/archivo-black": "^5.0.0", "@fontsource/special-elite": "^5.0.0", "playwright-core": "^1.49.0", "three": "0.170.0" } }

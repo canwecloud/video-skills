@@ -9,7 +9,8 @@ Claude skills that turn a tech topic into a **finished, 3D-animated Marathi or H
 | [`hindi-tech-content`](skills/hindi-tech-content/SKILL.md) | Hindi/Hinglish, same pipeline tuned for the faster Hindi feed, Ritika voice |
 | [`video-render-engine`](skills/video-render-engine/SKILL.md) | Remotion + React Three Fiber renderer: 14 animated 3D models, 7 scene types, gradient themes, 18 Devanagari/Latin fonts, karaoke captions, music ducking, SFX; plus asset tools (3D emoji, Iconify, Unsplash, background removal, Picsart, CC-BY music, Google Trends, autocomplete, Instagram hashtags) |
 | [`repo-of-the-day`](skills/repo-of-the-day/SKILL.md) | Finds a rising GitHub repo, checks the facts, writes and renders an English reel |
-| [`video-studio`](skills/video-studio/SKILL.md) | Installs and runs open-source video tools (explainer styles, cartoons, papercraft, line art, C++ 3D, video breakdown) and a UI motion kit |
+| [`true-tech-story`](skills/true-tech-story/SKILL.md) | 3D documentary shorts about true tech stories: hacks, outages, scams. 13 scenes, cut to the voice, no AI video credits |
+| [`video-studio`](skills/video-studio/SKILL.md) | Installs and runs open-source video tools (explainer styles, cartoons, papercraft, line art, C++ 3D, video breakdown) a UI motion kit, and a review tool that scores finished videos |
 
 ## Install
 

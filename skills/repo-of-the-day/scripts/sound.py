@@ -7,6 +7,7 @@ No samples or downloads, so there is nothing to license or credit.
 cues.json: {"duration": s, "bpm": n, "drums": [[from, to], ...], "music_db": -10, "sfx_db": -7,
             "sfx": [[time, name, gain], ...]}
 "ui:tick" and the other names in DIR play Bencho's interface sounds (video-studio/scripts/setup.sh ui-sounds).
+"mood": "dark" is a slow, tense bed for true stories ("drums" adds a heartbeat). "stop": [[from, to], ...] mutes the music.
 "drums": [] and "music_db": -90 give effects only.
 Writes music.wav, sfx.wav, mix.wav and prints the measured levels.
 """
@@ -78,6 +79,15 @@ def music(dur, bpm, drums):
             add(hat(), t, .14 if i % 2 else .07)
         bar += 1
     return o[:N]
+def dark(dur, bpm, drums):   # low drone, a clock-like pulse and a few bell notes in A minor
+    N = int(dur * SR); o = np.zeros(N + 6 * SR); b = 60 / bpm; n = T(dur + .01)[:N]
+    def add(x, t, g): i = int(t * SR); e = min(len(o), i + len(x)); o[i:e] += x[:e - i] * g if i < N else 0
+    for i, t0 in enumerate(np.arange(0, dur, 8 * b)): add(pad(((33, 45, 52, 60), (29, 41, 48, 57), (31, 43, 50, 58), (28, 40, 47, 56))[i % 4], 8 * b + .6), t0, .05)
+    for i, t in enumerate(np.arange(0, dur, b / 2)):
+        add(env(lp(hp(noise(.05), 1800), 6000), .001, 95), t, .1 if i % 2 else .17); add(bass((33, 33, 33, 36, 33, 33, 32, 33)[i % 8], .3), t, .2)
+        if i % 8 in (0, 5): add(bell([(hz(m := (69, 72, 76, 71)[i // 8 % 4]), 1), (hz(m) * 2.76, .25)], 2.2, 2.2), t, .1)
+        if i % 4 == 0 and any(p - .01 <= t < q - .01 for p, q in drums): add(kick(), t, .7); add(kick(), t + b * .36, .42)
+    return o[:N]
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32).astype(float)
@@ -91,13 +101,14 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser(); [a.add_argument('--' + k, required=k != 'voice') for k in ('voice', 'cues', 'out')]; a.add_argument('--ui-sounds', default=os.path.expanduser('~/.cache/video-studio/ui-sounds/wav')); a = a.parse_args()
     c = json.load(open(a.cues)); N = int(c['duration'] * SR); os.makedirs(a.out, exist_ok=True)
     v = load(a.voice)[:N] if a.voice else np.zeros(N); v = np.pad(v, (0, N - len(v)))
-    m = music(c['duration'], c['bpm'], c['drums']); s = np.zeros(N)
+    m = (dark if c.get('mood') == 'dark' else music)(c['duration'], c['bpm'], c['drums']); s = np.zeros(N)
     for t, name, g in c['sfx']:
         x = norm(load(f'{a.ui_sounds}/{name[3:]}.wav') if name.startswith('ui:') else FX[name]()) * g; i = max(0, int(t * SR)); e = min(N, i + len(x)); s[i:e] += x[:e - i]
     vl = level(v) if a.voice else -20; m *= 10 ** ((vl + c.get('music_db', -10) - level(m)) / 20)
     s *= 10 ** ((vl + c.get('sfx_db', -7) - level(s)) / 20)
     f = lp(np.abs(v), 5); d = np.clip(f / (np.percentile(f, 75) + 1e-9), 0, 1)
     m *= 1.25 - .5 * d; m -= .45 * d * lp(hp(m, 1200), 4500)      # duck, and clear the speech band while the voice speaks
+    for x, y in c.get('stop', []): t = np.arange(N) / SR; m *= 1 - np.clip((t - x) / .04, 0, 1) * np.clip((y - t) / .12, 0, 1)
     fade = np.minimum(1, (N - np.arange(N)) / (.5 * SR))
     save(a.out + '/music.wav', m * fade); save(a.out + '/sfx.wav', s * fade); save(a.out + '/pre.wav', np.tanh((v + m + s) * .8) * fade)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', a.out + '/pre.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), a.out + '/mix.wav'], check=True); os.remove(a.out + '/pre.wav')

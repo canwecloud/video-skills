@@ -1,6 +1,6 @@
 ---
 name: video-studio
-description: Picks and runs the right open-source video tool for a job - breaking down a viral video, YouTube explainer styles, Roblox/Sims/PS2 cartoons, papercraft, line art, C++ 3D shots, and motion-graphics UI (rolling numbers, charts, springs, drag and drop, toggles, glass), game attack effects and interface sounds. Use for "make it in X style", "how was this video made", "animate a UI", "which tool", or when installing the studio tools.
+description: Picks and runs the right open-source video tool for a job, and reviews finished videos - breaking down a viral video, YouTube explainer styles, Roblox/Sims/PS2 cartoons, papercraft, line art, C++ 3D shots, and motion-graphics UI (rolling numbers, charts, springs, drag and drop, toggles, glass), game attack effects and interface sounds. Use for "make it in X style", "how was this video made", "animate a UI", "which tool", "is this video good", or when installing the studio tools.
 ---
 
 # Video studio
@@ -22,8 +22,13 @@ description: Picks and runs the right open-source video tool for a job - breakin
 | Game attack or magic effect: water slash, portal, black hole | `vfx` | `node scripts/vfx.mjs` lists them; `node scripts/vfx.mjs tide-cut out 6`, then `render.cjs` with `--page out/tide-cut.html` |
 | Click, whoosh and success sounds | `ui-sounds` | use `"ui:tick"` in the cues of `../repo-of-the-day/scripts/sound.py` |
 | Numbers, cards, charts, buttons, glass | `ui-kit` | see below |
+| True tech story, documentary look | skill `../true-tech-story` | `node engine/render.mjs PROJECT/shotlist.json --stills 0:1` |
+| "How a normal thing becomes a secret thing", cutaway | kit `ghost-cutaway` | `python3 scripts/render.py blueprints/pool_aquarium.json out.mp4 --scale 0.5 --stills 4,14` |
+| Paper collage history film | kit `paper-collage-film` | see its `SKILL.md`, "Start a project" |
 
 Everything else, with limits and licences: `references/tools.md`. More installable tools: `scripts/setup.sh --list`.
+
+**Kits** come as .zip files from their makers and are not stored here. Install the ones you have with `scripts/kits.sh --link FILE.zip`. All kits compared: `references/kits.md`.
 
 ## UI kit
 
@@ -54,5 +59,5 @@ Use at most one drag, one counter and one glass element per scene. Flat colours,
 - As root in a container, Chrome needs `--no-sandbox`. If a tool has no option for it, point it at a two-line wrapper script.
 - Remake a viral video's structure, never its footage, voice, music or characters.
 - React Bits and Animate UI may be used inside a video or site, but their components must not be committed to this repository.
-- Check the finished video: size, frame count, loudness near -14 LUFS, and a contact sheet viewed by eye.
+- Check every finished video: `python3 scripts/review.py video.mp4`, then score it with `references/review.md`. Under 7 in any row means fix it first.
 - Changing a tool's version means changing its commit in `scripts/setup.sh` and running its test command again.
