@@ -5,3 +5,8 @@ __pycache__/
 /work/
 skills/video-render-engine/remotion/public/
 *.raw.mp4
+productions/*/render/frames/
+productions/*/render/stills/
+productions/*/render/bundle.js
+productions/*/audio/mix_raw.wav
+productions/*/audio/mix.wav

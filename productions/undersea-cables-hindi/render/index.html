@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/mukta/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/mukta/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/mukta/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/poppins/800.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Poppins, Mukta, sans-serif; color: #fff; }
+  #gl, #hud, #svg, #flash, #black, #vig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vig { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,8,20,.55) 100%), linear-gradient(180deg, rgba(0,8,20,.55) 0%, rgba(0,8,20,0) 16%, rgba(0,8,20,0) 62%, rgba(0,8,20,.7) 100%); }
+  #flash { background: radial-gradient(circle at 50% 50%, #bff6ff 0%, #2fb8ff 45%, #06406b 100%); opacity: 0; }
+  #black { background: #020814; opacity: 0; }
+  #hud > div { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .brand { left: 50%; top: 92px; transform: translateX(-50%) !important; font: 600 34px Poppins; letter-spacing: .5px; padding: 10px 26px; border-radius: 40px; background: rgba(4,34,63,.55); border: 2px solid rgba(47,230,255,.55); white-space: nowrap; }
+  .brand b { color: #2fe6ff; font-weight: 800; }
+  .title { left: 60px; width: 960px; text-align: center; font: 800 76px/1.18 Mukta, Poppins; text-shadow: 0 6px 30px rgba(0,10,30,.9), 0 0 4px rgba(0,10,30,.9); }
+  .title.top { top: 190px; } .title.top2 { top: 190px; }
+  .hl { color: #ffc83d; } .x { color: #ff6a6a; text-decoration: line-through; text-decoration-thickness: 6px; }
+  .xmark { font: 800 190px Poppins; color: #ff4d4d; text-shadow: 0 0 30px rgba(255,60,60,.8); }
+  .stat { left: 60px; width: 960px; top: 180px; text-align: center; }
+  .stat .big { font: 800 200px/1 Poppins; color: #2fe6ff; text-shadow: 0 0 60px rgba(47,230,255,.55), 0 8px 30px rgba(0,10,30,.9); letter-spacing: -6px; }
+  .stat .big.sm { font-size: 170px; color: #ff6a6a; text-shadow: 0 0 60px rgba(255,90,90,.5), 0 8px 30px rgba(0,10,30,.9); letter-spacing: -4px; }
+  .stat .lab { font: 700 50px/1.22 Mukta, Poppins; margin-top: 2px; text-shadow: 0 4px 20px rgba(0,10,30,.95); }
+  .stat .lab b { color: #ffc83d; font-weight: 800; }
+  .chip { left: 50%; top: 1140px; margin-left: -330px; width: 660px; text-align: center; font: 700 46px Mukta, Poppins; padding: 14px 0; border-radius: 60px; background: rgba(60,8,16,.9); border: 3px solid #ff6a6a; }
+  .chip b { color: #ff9a9a; }
+  .chip.warn { width: 400px; margin-left: 0; left: 110px; top: 560px; background: rgba(4,34,63,.85); border-color: #ffc83d; font: 700 44px Poppins; }
+  .chip.warn + .chip.warn { left: 570px; }
+  .tag { transform: translate(-50%, 0) !important; font: 700 42px Poppins; padding: 8px 26px; border-radius: 40px; background: rgba(4,20,40,.8); border: 3px solid #2fe6ff; white-space: nowrap; }
+  .tag.g { border-color: #48f08b; }
+  .lab2 { font: 700 36px/1.1 Poppins; padding: 8px 20px; border-radius: 16px; background: rgba(4,20,40,.82); border-left: 8px solid #fff; white-space: nowrap; }
+  .lab2 span { display: block; font: 600 28px Mukta; color: #bfe9ff; margin-top: 2px; }
+  .lab2.hot { border-left-color: #2fe6ff; } .lab2.hot b { color: #2fe6ff; }
+  .lead { fill: none; stroke: #fff; stroke-width: 3.5; stroke-dasharray: 2 0; opacity: 0; }
+  .pin { font: 800 66px/1 Poppins; color: #ffc83d; text-align: right; white-space: nowrap; text-shadow: 0 4px 20px rgba(0,10,30,1), 0 0 6px rgba(0,10,30,1); padding-right: 34px; }
+  .pin span { display: block; font: 700 36px Mukta; color: #fff; margin-top: 8px; }
+  .pin.small { font: 700 38px Poppins; color: #fff; padding: 0; }
+  .fault { font: 800 54px Poppins; color: #fff; background: #e53935; padding: 10px 30px; border-radius: 14px; white-space: nowrap; box-shadow: 0 0 40px rgba(255,60,60,.7); }
+  .fault.ok { background: #1faa59; box-shadow: 0 0 40px rgba(60,255,140,.6); }
+  .cta { left: 50%; top: 985px; text-align: center; width: 900px; margin-left: 0; transform-origin: 50% 50%; }
+  .cta .h { display: inline-block; font: 800 58px Poppins; background: #0b63f6; padding: 10px 64px; border-radius: 70px; box-shadow: 0 10px 40px rgba(11,99,246,.6); }
+  .cta .at { font: 800 92px/1.1 Poppins; color: #2fe6ff; margin-top: 14px; text-shadow: 0 6px 30px rgba(0,10,30,.9); }
+  .cta .s { font: 700 42px Mukta; margin-top: 0; }
+  .cap { left: 50%; top: 1262px; width: 980px; text-align: center; font: 800 78px/1.2 Mukta, Poppins; transform-origin: 50% 50%; text-shadow: 0 0 14px rgba(0,8,20,1), 0 4px 0 rgba(0,8,20,.9), 0 6px 30px rgba(0,8,20,.9); -webkit-text-stroke: 2px rgba(0,8,20,.55); paint-order: stroke fill; }
+  .cap .on { color: #ffd23d; } .cap .done { color: #fff; } .cap .wait { color: rgba(255,255,255,.55); }
+  .capen { left: 110px; width: 860px; top: 1478px; text-align: center; font: 600 34px/1.25 Poppins; color: rgba(255,255,255,.92); text-shadow: 0 2px 10px rgba(0,8,20,1), 0 0 4px rgba(0,8,20,1); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vig"></div>
+  <svg id="svg" viewBox="0 0 1080 1920"></svg>
+  <div id="hud"></div>
+  <div id="flash"></div>
+  <div id="black"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="bundle.js"></script>
+</body>
+</html>
