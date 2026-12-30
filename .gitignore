@@ -6,3 +6,4 @@ __pycache__/
 skills/video-render-engine/remotion/public/
 *.raw.mp4
 skills/video-studio/ui-kit/dist/
+skills/video-studio/ui-kit/fonts/

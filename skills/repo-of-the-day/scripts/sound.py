@@ -2,10 +2,12 @@
 """Background music and sound effects made from scratch with numpy, mixed under a voice.
 No samples or downloads, so there is nothing to license or credit.
 
-  sound.py --voice voice.wav --cues cues.json --out DIR
+  sound.py --cues cues.json --out DIR [--voice voice.wav] [--ui-sounds DIR]
 
 cues.json: {"duration": s, "bpm": n, "drums": [[from, to], ...], "music_db": -10, "sfx_db": -7,
             "sfx": [[time, name, gain], ...]}
+"ui:tick" and the other names in DIR play Bencho's interface sounds (video-studio/scripts/setup.sh ui-sounds).
+"drums": [] and "music_db": -90 give effects only.
 Writes music.wav, sfx.wav, mix.wav and prints the measured levels.
 """
 import argparse, json, os, subprocess, wave
@@ -42,7 +44,9 @@ def riser(s=.9): n = np.linspace(0, 1, int(s * SR)); return (hp(noise(s), 900) *
 def counter(): return seqd([(i * .062, bell([(880 * 2 ** (i / 14), 1), (1760 * 2 ** (i / 14), .3)], .09, 34)) for i in range(16)])
 def warn(): return seqd([(0, bell([(466, 1), (932, .4)], .3, 11)), (.17, bell([(370, 1), (740, .4)], .5, 8))])
 def send(): return seqd([(0, whoosh(.42) * .8), (.3, bell([(1175, 1), (2350, .3)], .5, 9) * .6)])
-FX = {k: globals()[k] for k in 'whoosh boom thud pop tick key slash ding sparkle riser counter warn send'.split()}
+def splash():
+    x = noise(1.5); n = T(1.5); return env(lp(hp(x, 500), 5200), .02, 4.2) + .5 * env(lp(noise(1.5), 420), .03, 5) + .12 * env(hp(x, 5000), .15, 3.2) * (1 + np.sin(2 * np.pi * 17 * n + 3 * np.sin(2 * np.pi * 3.1 * n)))
+FX = {k: globals()[k] for k in 'whoosh boom thud pop tick key slash ding sparkle riser counter warn send splash'.split()}
 # ---- music: an original loop, Am F C G with an answering figure every other pass
 CH = [(45, (57, 60, 64, 67), (76, 72, 69, 72, 76, 79, 76, 72)), (41, (57, 60, 65, 69), (77, 72, 69, 72, 77, 81, 77, 72)),
       (48, (55, 60, 64, 67), (76, 72, 67, 72, 76, 79, 84, 79)), (43, (55, 59, 62, 67), (74, 71, 67, 71, 74, 79, 83, 79))]
@@ -84,16 +88,16 @@ def level(x, gate=-40):   # RMS of the parts that are actually sounding
     k = SR // 20; r = np.sqrt(np.mean(x[:len(x) // k * k].reshape(-1, k) ** 2, 1)); r = r[r > r.max() * 10 ** (gate / 20)]
     return 20 * np.log10(np.sqrt(np.mean(r ** 2)))
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); [a.add_argument('--' + k, required=True) for k in ('voice', 'cues', 'out')]; a = a.parse_args()
+    a = argparse.ArgumentParser(); [a.add_argument('--' + k, required=k != 'voice') for k in ('voice', 'cues', 'out')]; a.add_argument('--ui-sounds', default=os.path.expanduser('~/.cache/video-studio/ui-sounds/wav')); a = a.parse_args()
     c = json.load(open(a.cues)); N = int(c['duration'] * SR); os.makedirs(a.out, exist_ok=True)
-    v = load(a.voice)[:N]; v = np.pad(v, (0, N - len(v)))
+    v = load(a.voice)[:N] if a.voice else np.zeros(N); v = np.pad(v, (0, N - len(v)))
     m = music(c['duration'], c['bpm'], c['drums']); s = np.zeros(N)
     for t, name, g in c['sfx']:
-        x = norm(FX[name]()) * g; i = max(0, int(t * SR)); e = min(N, i + len(x)); s[i:e] += x[:e - i]
-    vl = level(v); m *= 10 ** ((vl + c.get('music_db', -10) - level(m)) / 20)
+        x = norm(load(f'{a.ui_sounds}/{name[3:]}.wav') if name.startswith('ui:') else FX[name]()) * g; i = max(0, int(t * SR)); e = min(N, i + len(x)); s[i:e] += x[:e - i]
+    vl = level(v) if a.voice else -20; m *= 10 ** ((vl + c.get('music_db', -10) - level(m)) / 20)
     s *= 10 ** ((vl + c.get('sfx_db', -7) - level(s)) / 20)
     f = lp(np.abs(v), 5); d = np.clip(f / (np.percentile(f, 75) + 1e-9), 0, 1)
-    m *= 1.25 - .5 * d; m -= .45 * d * lp(hp(m, 1200), 4500)      # duck, and clear the speech band while he talks
+    m *= 1.25 - .5 * d; m -= .45 * d * lp(hp(m, 1200), 4500)      # duck, and clear the speech band while the voice speaks
     fade = np.minimum(1, (N - np.arange(N)) / (.5 * SR))
     save(a.out + '/music.wav', m * fade); save(a.out + '/sfx.wav', s * fade); save(a.out + '/pre.wav', np.tanh((v + m + s) * .8) * fade)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', a.out + '/pre.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), a.out + '/mix.wav'], check=True); os.remove(a.out + '/pre.wav')

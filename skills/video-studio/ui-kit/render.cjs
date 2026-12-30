@@ -11,12 +11,13 @@ if (!out || out.startsWith('--')) { console.error('usage: node render.cjs out.mp
     const p = await browser.newPage({ viewport: { width: W, height: H } })
     p.on('pageerror', e => errors.push(String(e)))
     await p.goto(pathToFileURL(path.resolve(opt('page', path.join(__dirname, 'index.html')))).href)
-    await p.waitForFunction('window.READY === true', null, { timeout: 15000 }); return p
+    await p.waitForFunction('window.READY === true', null, { timeout: 30000, polling: 100 }); return p
   }
-  const draw = async (p, t, file) => { await p.evaluate(t => { window.seek(t); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))) }, t); return p.screenshot(file.endsWith('.png') ? { path: file } : { path: file, type: 'jpeg', quality: 95 }) }
+  const draw = async (p, t, file) => { await p.evaluate(t => { window.seek(t); return new Promise(r => { const f = window.realFrame ?? requestAnimationFrame; f(() => f(r)) }) }, t); return p.screenshot(file.endsWith('.png') ? { path: file } : { path: file, type: 'jpeg', quality: 95 }) }
   if (at) { const p = await open(); for (const t of at.split(',')) await draw(p, +t, `${out.replace(/\.\w+$/, '')}-${t}.png`) }
   else {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uikit-')), pages = await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, open))
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uikit-')), first = await open(), serial = await first.evaluate('!!window.SERIAL')
+    const pages = [first, ...await Promise.all(Array.from({ length: serial ? 0 : Math.min(4, os.cpus().length) - 1 }, open))]
     const n = Math.round(await pages[0].evaluate('window.DURATION') * fps); let next = 0
     await Promise.all(pages.map(async p => { for (let i; (i = next++) < n;) await draw(p, i / fps, path.join(dir, String(i).padStart(5, '0') + '.jpg')) }))
     const audio = opt('audio') ? ['-i', opt('audio'), '-c:a', 'aac', '-b:a', '256k', '-shortest'] : []

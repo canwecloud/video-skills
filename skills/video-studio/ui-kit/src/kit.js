@@ -74,3 +74,9 @@ export function bendLens(lens, { w, h, radius = h / 2, bezel = 34, strength = 90
     <feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="map"/><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft"/><feDisplacementMap in="soft" in2="map" scale="${strength}" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`)
   Object.assign(lens.style, { width: w + 'px', height: h + 'px', borderRadius: radius + 'px', overflow: 'hidden', filter: `url(#${id})`, clipPath: `inset(0 round ${radius}px)` })
 }
+
+// Bar race: every bar grows at the same speed and stops at its own value, so the winner is shown last.
+export const raceAt = (t, values, { start = 0, seconds = 2.5, ease = EASE.inOut } = {}) => {
+  const front = Math.max(...values) * tween(t, start, seconds, ease)
+  return values.map(v => Math.min(v, front))
+}

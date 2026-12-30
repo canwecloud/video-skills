@@ -16,7 +16,7 @@ Claude skills that turn a tech topic into a **finished, 3D-animated Marathi or H
 ```bash
 cp -r skills/* ~/.claude/skills/
 bash ~/.claude/skills/video-render-engine/scripts/setup.sh   # fonts, Remotion deps, rembg model
-bash ~/.claude/skills/video-studio/scripts/setup.sh            # optional: studio tools, about 1.2 GB
+bash ~/.claude/skills/video-studio/scripts/setup.sh            # optional: studio tools, about 1.5 GB
 ```
 
 Requires Node 18+, Python 3.10+ and ffmpeg. Optional environment variables:

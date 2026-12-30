@@ -40,3 +40,34 @@ Checked 30 Dec 2026. "Works" means it was installed and rendered here, in a clou
 | flohoeller/affectui | MIT, some parts paid | Not used yet. Good for scenes that show an AI agent working |
 | DavidHDev/react-bits | MIT + Commons Clause | Idea only: our own moving words. Do not commit its components, even ported |
 | imskyleen/animate-ui | MIT + Commons Clause | Idea only: our own switches. Do not commit its components |
+| juliangarnier/anime | MIT | Direct: timeline in `src/alive.js` |
+| airbnb/lottie-web | MIT | Installed in `ui-kit`, not tried with a real file yet |
+| cabralorenzo/bencho | MIT, some blocks paid | Its 30 sounds are in use through `ui-sounds`. Blocks not used |
+| legions-developer/evilcharts | MIT | Idea only: our own bar chart |
+| starc007/ui-components (beUI) | MIT, Pro is paid | Websites. Free MCP server |
+| cosscom/ui (coss ui) | MIT | Websites |
+| BoardUI/boardui | MIT, Pro is paid | Websites: AI chat and dashboards |
+| uiarc.dev (Arc UI) | Free part MIT, Pro is paid | Websites. Do not use the GitHub copies of its Pro code |
+| Jakubantalik/transitions.dev | Free in projects, no republishing as a library | Websites. Never commit the collection here |
+| Mdx2025/horizonx-ui | MIT; horizonx.so itself is paid | Websites |
+| ui.aceternity.com | Own licence: videos and sites allowed, source must not be redistributed | Reference only |
+| devault.design | Paid; bans bulk collection by AI agents | Not used |
+| grainient.supply | Paid gradients | Not used: our style has no gradients |
+| recordmee.com | Paid; commercial use needs permission | Not used |
+
+## Animation engines and other links
+
+| Tool | Licence | Status |
+|---|---|---|
+| csdjk/GameDev-AI | MIT | Works through `vfx`: water slash plus 13 of 16 others tried. `lava-flow`, `rose-shafts` and `vfx-dark-lightning` were too slow without a graphics card. Effects with a character load a model whose licence is not stated |
+| motion-canvas/motion-canvas | MIT | Not added: same job as Remotion |
+| remotion-dev/skills | Not stated on GitHub | Not added: official guides for `video-render-engine` |
+| ManimCommunity/manim | MIT | Not added: only for maths scenes |
+| jonobr1/two.js, konvajs/konva, jeremyckahn/shifty, franciscop/ola | MIT | Not added: anime.js and Motion cover them |
+| CreateJS/TweenJS | MIT | Not added: last update 2023 |
+| lume/lume | MIT | Not added: still an alpha version |
+| mattdesl/gifenc | MIT | Not needed: FFmpeg makes GIFs |
+| blender/blender | GPL | Needs your own computer |
+| fontshare.com | ITF Free Font License: commercial video allowed, no redistribution | In use: Clash Display, General Sans |
+| mobbin.com, realtimecolors.com | Not checked | Websites for finding app screens and testing colours, nothing to install |
+| wowui.dev | Not checked | Templates; the shared link was an affiliate link |
