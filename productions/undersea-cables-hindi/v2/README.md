@@ -7,6 +7,7 @@ node screens.cjs                             # phone screens
 ./go.sh "globe hose layers fibre"            # 3D frames, 30 fps, 576x1024 (needs bpy, numpy, pillow; TEX = Earth textures)
 ./go.sh "hookA hookB repair end" 0.95-1.62,49.3-49.9     # second argument: moments rendered at real 60 fps
 ./go.sh "anchor repeater" 38.0-38.5,39.4-40.1
+python finish/match_half.py                  # even out brightness of the real 60 fps frames
 python finish/finish.py                      # 60 fps + upscale + grade -> finish/graded.mkv
 node motion/render.cjs                       # text -> motion/overlay.mov (run npm i in motion/ first)
 python mix.py && finish/compose.sh           # -> undersea-cables-v2.mp4
