@@ -11,7 +11,7 @@ fx = [[0, "boom", .8], [.02, "slash", .4], [.72, "whoosh", .6], [at("put"), "who
   [t3, "key", .9], *[[t3 + .06 + i * .16, "key", .75] for i in range(3)], [t3 + .45, "tick", .6], [t3 + .75, "tick", .6], [t3 + 1.0, "ding", .55],
   [price - .05, "whoosh", .6], [price + .12, "counter", .5], [at("rupees"), "thud", .6], [at("this", 2) - .1, "riser", .5], [zero - .02, "boom", 1], [zero + .05, "sparkle", .6],
   [box - .1, "whoosh", .6], [at("phonebox") - .05, "pop", .8], [at("open", 2), "pop", .6], [stars - .7, "counter", .5], [stars, "sparkle", .7],
-  [wid - .05, "whoosh", .6], [at("hundred"), "counter", .4], [at("windows"), "pop", .7], [at("mac"), "pop", .7], [at("linux"), "pop", .7],
+  [wid - .05, "whoosh", .6], [at("hundred"), "counter", .4], *[[at("it", 3) + i * .18, "pop", .7] for i in range(3)],
   [claude - .05, "whoosh", .6], *[[claude + i * .09, "key", .3] for i in range(6)], [at("asks"), "ding", .7], [al, "key", .9], [al + .1, "sparkle", .5],
   [no - .03, "thud", .9], [at("no", 2) - .03, "thud", .9], [care, "warn", .6], [fake - .15, "whoosh", .6], [fake + .42, "slash", .8], [fake + .52, "slash", .8], [fake + .45, "boom", .7],
   [so - .05, "whoosh", .6], *[[deck - .1 + i * .085, "key", .7] for i in range(4)], [deck + .28, "send", .8], [at("send"), "ding", .8], [at("real") + .1, "sparkle", .5]]
