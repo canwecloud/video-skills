@@ -10,3 +10,4 @@ finish/stills/
 finish/*.mkv
 finish/__pycache__/
 audio/stems/
+motion/overlay.part*
