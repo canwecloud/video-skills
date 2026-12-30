@@ -5,3 +5,4 @@ __pycache__/
 /work/
 skills/video-render-engine/remotion/public/
 *.raw.mp4
+skills/video-studio/ui-kit/dist/

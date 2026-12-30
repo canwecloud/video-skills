@@ -8,12 +8,15 @@ Claude skills that turn a tech topic into a **finished, 3D-animated Marathi or H
 | [`marathi-tech-content`](skills/marathi-tech-content/SKILL.md) | Marathi research, viral-hook scripts (12 formulas), Poorvi voice, scene plan, render |
 | [`hindi-tech-content`](skills/hindi-tech-content/SKILL.md) | Hindi/Hinglish, same pipeline tuned for the faster Hindi feed, Ritika voice |
 | [`video-render-engine`](skills/video-render-engine/SKILL.md) | Remotion + React Three Fiber renderer: 14 animated 3D models, 7 scene types, gradient themes, 18 Devanagari/Latin fonts, karaoke captions, music ducking, SFX; plus asset tools (3D emoji, Iconify, Unsplash, background removal, Picsart, CC-BY music, Google Trends, autocomplete, Instagram hashtags) |
+| [`repo-of-the-day`](skills/repo-of-the-day/SKILL.md) | Finds a rising GitHub repo, checks the facts, writes and renders an English reel |
+| [`video-studio`](skills/video-studio/SKILL.md) | Installs and runs open-source video tools (explainer styles, cartoons, papercraft, line art, C++ 3D, video breakdown) and a UI motion kit |
 
 ## Install
 
 ```bash
 cp -r skills/* ~/.claude/skills/
 bash ~/.claude/skills/video-render-engine/scripts/setup.sh   # fonts, Remotion deps, rembg model
+bash ~/.claude/skills/video-studio/scripts/setup.sh            # optional: studio tools, about 1.2 GB
 ```
 
 Requires Node 18+, Python 3.10+ and ffmpeg. Optional environment variables:

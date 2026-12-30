@@ -1,6 +1,6 @@
 # Reel idea: a free YouTube studio
 
-Sources and checks: `skills/repo-of-the-day/references/studio-stack.md`. Star counts from 29 Dec 2026.
+Sources and checks: `skills/video-studio/references/tools.md`. Star counts from 29 Dec 2026.
 
 Hook: "Stop paying for five video tools."
 

@@ -1,0 +1,18 @@
+{
+  "name": "video-ui-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/demo.jsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --loader:.woff2=dataurl --outfile=dist/demo.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource/anton": "6.0.2",
+    "bezier-easing": "3.2.0",
+    "esbuild": "0.28.2",
+    "motion": "15.0.4",
+    "number-flow": "0.6.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

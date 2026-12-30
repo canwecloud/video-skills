@@ -65,7 +65,7 @@ Reuse the scene in `productions/0tech-ai/2026-12-29-adobe-problem/src` (bento gr
 rigged robot host, word-by-word captions). Follow `references/motion-rules.md`. Use the project's real logo and real screenshots
 from its README. Render 1080x1920 at 120 fps, plus a 30 fps copy for Instagram.
 
-Pick tools for each step from `references/studio-stack.md`.
+For another visual style, pick a tool with `../video-studio/SKILL.md`.
 
 ## 8. Deliver
 
