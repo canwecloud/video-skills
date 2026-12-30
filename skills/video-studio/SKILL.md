@@ -21,6 +21,8 @@ description: Picks and runs the right open-source video tool for a job, and revi
 | Realistic 3D product shot | `cpp-3d-styles` | `python3 styles.py find "words"`, `extract N dir`, then `tools/print_study.py ID --preview 40` in dir. Needs clang++ |
 | Game attack or magic effect: water slash, portal, black hole | `vfx` | `node scripts/vfx.mjs` lists them; `node scripts/vfx.mjs tide-cut out 6`, then `render.cjs` with `--page out/tide-cut.html` |
 | Click, whoosh and success sounds | `ui-sounds` | use `"ui:tick"` in the cues of `../repo-of-the-day/scripts/sound.py` |
+| Realistic 3D: room, PBR materials, glass, layout check | skill `../pbr-studio` | `node scripts/check_layout.cjs PATH/index.html` |
+| Voice has dead air | | `python3 ../repo-of-the-day/scripts/tighten.py voice.pcm words.json OUT_DIR` |
 | Numbers, cards, charts, buttons, glass | `ui-kit` | see below |
 | True tech story, documentary look | skill `../true-tech-story` | `node engine/render.mjs PROJECT/shotlist.json --stills 0:1` |
 | "How a normal thing becomes a secret thing", cutaway | kit `ghost-cutaway` | `python3 scripts/render.py blueprints/pool_aquarium.json out.mp4 --scale 0.5 --stills 4,14` |

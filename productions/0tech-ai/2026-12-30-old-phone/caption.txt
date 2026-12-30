@@ -1,0 +1,18 @@
+Don't sell your old phone. Put it on your desk. 📱
+
+PhoneBox turns an old Android phone into a control panel for your computer:
+• open apps with one tap
+• mute your mic
+• run a macro
+• 172 widgets, like PC stats and music
+• answer Claude Code permission prompts
+
+Free and open source. Windows, Mac and Linux. No root, no account.
+
+⚠️ A fake download site is out there. Only use the project's GitHub page.
+
+Comment DECK and I'll send you the real link.
+
+Send this to a friend with an old phone in a drawer.
+
+#automation #claudecode #opensource #github #aitools

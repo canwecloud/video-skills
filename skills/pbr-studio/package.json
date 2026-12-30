@@ -1,0 +1,9 @@
+{
+  "name": "pbr-studio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@pmndrs/assets": "1.7.0",
+    "three": "0.170.0"
+  }
+}
