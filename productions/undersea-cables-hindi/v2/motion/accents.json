@@ -23,6 +23,7 @@
   {"t":28.162,"type":"sweep","note":"shot change, peak 28.36"},
   {"t":28.832,"type":"power-down","note":"signal falls to red, bottom 30.27"},
   {"t":32.241,"type":"reveal","note":"50–100 km"},
+  {"t":33.913,"type":"label","note":"Repeater"},
   {"t":35.722,"type":"power-up","note":"signal refills green"},
   {"t":36.312,"type":"sweep","note":"shot change, peak 36.51"},
   {"t":37.926,"type":"strike","note":"Shark"},
