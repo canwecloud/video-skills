@@ -54,7 +54,9 @@ Check it before every full render:
 node skills/pbr-studio/scripts/check_layout.cjs PATH/index.html --step 0.3
 ```
 
-It opens the page, reads `window.LAYOUT(t)` through the whole video, and lists text that leaves the safe area, overlaps other text, or covers a character. It exits with 1 if it finds a problem. It measures boxes, not exact shapes, so look at the still before you move something. It cannot see that an object hides part of a screen: check stills for that.
+It opens the page, reads `window.LAYOUT(t)` through the whole video, and lists text that leaves the safe area, overlaps other text, or covers a character. It exits with 1 if it finds a problem. It measures boxes, not exact shapes, so look at the still before you move something. It cannot see that an object hides part of a screen: check stills for that. Let `seek(t, draw = true)` skip `st.render()` and call `seek(t, false)` in `LAYOUT`: the check needs positions only, and takes seconds instead of minutes. Give a payoff (a price that drops, a reveal) at least 0.6 s on screen; add a short pause in the voice if the words leave less.
+
+GSAP works in the same scene: `import { gsap } from 'gsap'` (`build.sh` finds it in the UI kit). Example with a headline, a microphone that turns into a pointer on a 3D monitor and a crossed-out price: `productions/0tech-ai/2026-12-31-opensky/src/main.js`.
 
 ## Rules that made the difference
 

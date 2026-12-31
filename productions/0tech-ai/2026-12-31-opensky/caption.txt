@@ -1,0 +1,19 @@
+Don't pay $100 a month for this. 🖱️
+
+You talk, and AI uses your computer. OpenAI calls it Skydive, and it needs ChatGPT Pro.
+
+Opensky is a free, open source app that does the same kind of job:
+• "open my downloads" and it opens
+• reads what is on your screen and answers
+• has its own blue mouse on Windows and Mac
+• asks before it sends, buys or deletes
+
+Windows, Mac and Linux.
+
+Keep it private: on Windows and Mac it can run fully on your computer after one 1.9 GB download. Or sign in with ChatGPT.
+
+⚠️ The app is free. Paid AI models cost extra. Only download it from the project's GitHub page.
+
+Comment SKY and I'll send you the real link.
+
+#ai #automation #opensource #github #aitools

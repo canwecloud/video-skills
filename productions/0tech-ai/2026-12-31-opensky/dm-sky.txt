@@ -1,0 +1,7 @@
+Here is the real Opensky link: https://github.com/saadkamal/opensky
+
+1. Open "Download" on that page and pick Windows, Mac or Linux. (Mac needs Apple silicon.)
+2. When it asks for an AI, choose "Keep it on this PC" to stay free and private. It downloads 1.9 GB once. Or press "Decide later" and just try it.
+3. Press Ctrl + Space and say or type: open downloads. Press Stop or Esc to stop it.
+
+The app is free. Paid AI models cost extra.

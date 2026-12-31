@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Opensky</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#10131c}
+canvas#gl{position:absolute;inset:0}
+#cap{position:absolute;left:50%;top:1446px;width:max-content;margin-left:-540px;min-width:1080px;text-align:center;font:78px Clash;color:#fff;-webkit-text-stroke:18px #10131c;paint-order:stroke fill;stroke-linejoin:round;white-space:nowrap}
+#cap span{display:inline-block;margin:0 11px}
+.dom{position:absolute;left:80px;width:920px;text-align:center;font-family:Clash;color:#fff;line-height:1;white-space:nowrap}
+#hook{top:172px}#hook p{font-size:112px;color:#ffd35a}#hook p.w{font-size:104px;color:#fff;margin-top:8px}
+#free{top:200px;height:230px}#free b{position:absolute;left:0;width:920px;top:0;font:128px Clash}#free i{position:absolute;left:0;width:920px;top:142px;font:46px Gen;color:#ffd35a}
+#shapes{position:absolute;left:0;top:0;width:1080px;height:500px;overflow:visible}
+</style>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="hook" class="dom"><p class="l">DON'T PAY</p><p class="l w">$100 A MONTH</p></div>
+<div id="free" class="dom"><b id="was">$100</b><b id="now">$0</b><i>free and open source</i></div>
+<svg id="shapes"><path id="strike" d="M368 282 L712 232" fill="none" stroke="#f0332a" stroke-width="20" stroke-linecap="round"/><g visibility="hidden"><path id="morph" d="M36 22 C36 4 64 4 64 22 L64 48 C64 58 60 62 54 64 L54 80 L70 80 L70 90 L30 90 L30 80 L46 80 L46 64 C40 62 36 58 36 48 Z"/><path id="arrow" d="M28 8 L28 84 L46 67 L58 94 L71 88 L59 62 L84 62 Z"/></g></svg>
+<div id="cap"></div>
+<script src="dist/main.js"></script>
