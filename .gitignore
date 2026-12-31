@@ -10,3 +10,5 @@ productions/*/render/stills/
 productions/*/render/bundle.js
 productions/*/audio/mix_raw.wav
 productions/*/audio/mix.wav
+
+productions/go.log
