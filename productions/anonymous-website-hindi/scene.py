@@ -185,7 +185,7 @@ def sh_onion():
         for li,(R,hv) in enumerate(SH):
             u=spr(t,op+.05+li*.30,3.2,3.4); mx=max(mx,u) if li==3 else mx; an=u*(1.18-.20*li)
             for s,e in enumerate(hv): e.rotation_mode="ZYX"; put(e,base+Vector((0,0,(1-k)*-1.2+.03*li)),1.12*br*cl(k,0,1.1),0,(-1 if s==0 else 1)*an,yaw*(1-cl(u)))
-        hide(g,mx<.03); put(g,(0,-.05,-.08+.03*math.sin(t*1.8)),1.45*cl(mx,0,1.1),0,0,-.5+.5*(t-op)*.5); put(hb,(0,.75,-.05),1.9*(.9+.1*math.sin(t*3))); hb.hide_render=mx<.02; setH(core,.8*cl(mx)); lt.location=(0,-.05,-.15); lt.data.energy=20*cl(mx)
+        hide(g,mx<.03); put(g,(0,-.05,-.08+.03*math.sin(t*1.8)),1.45*cl(mx,0,1.1),0,0,-.5+.5*(t-op)*.5); put(hb,(0,1.75,.02),2.25*(.9+.1*math.sin(t*3))); hb.hide_render=mx<.02; setH(core,.8*cl(mx)); lt.location=(0,-.05,-.15); lt.data.energy=20*cl(mx)
         for i,o in enumerate(rs): v=spr(t,w_("s7","IP")-.1+i*.18,5.,6.); put(o,(0,-.05,-.12),(.62+.13*i)*v,.3*math.sin(t*.7+i),.0,t*(.7-.25*i)+i*1.1); o.hide_render=v<.02; setE(rb[i],2.6*cl(v))
         ANCH["core"]=Vector((.15,-.3,-.05)); z=sm(pr(t,a,b)); look((.4-.8*z,-6.9+.5*z,1.25-.35*z),(0,0,-.02),40,focus=(0,-.35,-.1),fstop=2.6)
     return tick
@@ -202,7 +202,7 @@ def sh_end():
     studio(CYN,(.022,.065,.13)); a,b=RNG["end"]; ph=phone(T+"scr_follow.png"); g,m=panel("site.png",1.75,1.29,.10,.10,.75); lk=METAL((.20,.9,.42),.25,"gl"); body=rbox(.42,.34,.14,.06,pbr("gb",(.06,.75,.25),.25,.3,.05,4.,0,coat=1.)); sk=curve([(-.125,0,.10),(-.125,0,.22)]+[(-.125*math.cos(q),0,.26+.125*math.sin(q)) for q in np.linspace(0,math.pi,20)]+[(.125,0,.22),(.125,0,.10)],.032,METAL((.7,.72,.76),.2,"s2"),8); lock=group("lk",[body,sk]); quiet(); f=w_("s9","follow"); rr=emis("tap",YEL,0); r1=ring(.12,.008,rr,48)
     def tick(t):
         dust(t); k=spr(t,a+.02,5.,6.); put(g,(-.12,.75,.50+.03*math.sin(t*1.4)-(1-k)*.6),k,0,0,.34-.05*(t-a)); k3=spr(t,a+.45,6.,8.); put(lock,(.68,.30,1.02+.03*math.sin(t*1.7)),k3*1.15,0,0,-.3+.2*math.sin(t*1.2)); hide(lock,k3<.02)
-        kp=spr(t,a+.9,4.8,5.6); tap=math.exp(-7*abs(t-f-.15)); put(ph,(.12,-.55+.03*tap,-.22+(1-kp)*-2.2+.02*math.sin(t*1.5)),1.18,-.03,0,-.30+.36*eo(pr(t,a+.9,a+3.))); hide(ph,kp<.01); v=pr(t,f+.12,f+.7); c=ph.matrix_basis@Vector((0,-.075,-.30)); put(r1,c,.6+1.8*v,0,0,ph.rotation_euler[2]); r1.hide_render=not 0<v<1; setE(rr,5*(1-v)); z=sm(pr(t,a,b)); look((-.5+.75*z,-6.7+.5*z,.45),(.02,0,-.07),45,focus=ph.location if kp>.3 else (0,.6,.4),fstop=2.6)
+        kp=spr(t,a+.9,4.8,5.6); tap=math.exp(-7*abs(t-f-.15)); put(ph,(.12,-.55+.03*tap,-.22+(1-kp)*-2.2+.02*math.sin(t*1.5)),1.18,-.03,0,-.30+.36*eo(pr(t,a+.9,a+3.))); hide(ph,kp<.01); v=pr(t,f+.12,f+.7); c=ph.matrix_basis@Vector((0,-.075,-.145)); put(r1,c,.6+1.8*v,0,0,ph.rotation_euler[2]); r1.hide_render=not 0<v<1; setE(rr,5*(1-v)); z=sm(pr(t,a,b)); look((-.5+.75*z,-6.7+.5*z,.45),(.02,0,-.07),45,focus=ph.location if kp>.3 else (0,.6,.4),fstop=2.6)
     return tick
 BUILD={n:globals()["sh_"+n] for n in NAMES}
 if __name__=="__main__":
@@ -210,7 +210,7 @@ if __name__=="__main__":
     for n in names:
         a,b=RNG[n]; F=list(range(math.ceil(a*FPS-1e-6),math.ceil(b*FPS-1e-6))); an={}
         if stl: F=[int(round(lerp(a,b,float(q))*FPS)) for q in stl.split(",")]
-        fn=lambda i:f"{OUT}/"+(f"{n}_{i:05d}.jpg" if stl else f"{i:05d}.jpg"); todo=[i for i in F if stl or not os.path.exists(fn(i))]
+        fn=lambda i:f"{OUT}/"+(f"{n}_{i:05d}.jpg" if stl else f"{i:05d}.jpg"); todo=[i for i in F if stl or not os.path.exists(fn(i))]; pt=arg('--part','0/1').split('/'); todo=todo[int(pt[0])::int(pt[1])]
         if not todo and os.path.exists(f"{OUT}/{n}.json"): continue
         tick=BUILD[n](); t0=time.time()
         for i in F:
