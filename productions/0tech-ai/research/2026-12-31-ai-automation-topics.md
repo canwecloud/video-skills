@@ -24,7 +24,7 @@ Say on screen: the app is free, but a paid AI model costs extra. The free local 
 | # | Topic | Hook | Word | Proof | Watch out |
 |---|---|---|---|---|---|
 | 1 | Opensky: talk, it uses your PC | "Don't pay $100 for this." | SKY | 10,081 stars | Paid models cost extra |
-| 2 | CleanYourTV: an AI assistant removes TV ads and tracking | "Your TV has ads because you let it." | TV | 67,886 stars; undo in one line | Android and Google TV only; needs a coding assistant; own licence; fake sites exist |
+| 2 | CleanYourTV: an AI assistant removes TV ads and tracking | "Your TV has ads because you let it." | TV | 67,886 stars; undo in one line | Android and Google TV only; needs a coding assistant or a community phone app; MIT; other sites use the name |
 | 3 | Clipy: record a task once, Claude does the rest | "Stop explaining. Show it once." | SHOW | 6,660 stars, Apache-2.0 | Needs Claude Code or another agent |
 | 4 | Mika: an AI that uses your Android apps in the background | "Your phone can work while you scroll." | MIKA | 12,383 stars, Apache-2.0 | Needs an AI model and wireless debugging; can break an app's rules |
 | 5 | Data brokers: one file asks about 900 companies to delete you | "900 companies are selling you." | DELETE | 14,722 stars, MIT | India: full legal force only from 13 May 2027; rude project name; say "around 900 companies are on its list" |
