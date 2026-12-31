@@ -1,0 +1,246 @@
+{
+ "question": "Do I have to pay $100 a month for an AI that uses my computer?",
+ "scenes": [
+  {
+   "from": 0,
+   "to": 2,
+   "words": "Don't pay a hundred dollars a month for this.",
+   "picture": "three $100 bills land: January, February, March",
+   "hero": "bills",
+   "colour": "red",
+   "source": "drawn page",
+   "cause": "each bill pushes the pile",
+   "changes": [
+    0.2,
+    0.52,
+    1.19,
+    1.75
+   ],
+   "size": 0.77
+  },
+  {
+   "from": 1.85,
+   "to": 3.95,
+   "words": "You talk, and AI uses your computer.",
+   "picture": "the app listens, then a blue pointer lifts two rows",
+   "hero": "desktop",
+   "colour": "blue",
+   "source": "real app prototype",
+   "cause": "the voice bar, the pointer",
+   "changes": [
+    2.1,
+    2.9,
+    3.4
+   ],
+   "size": 0.97
+  },
+  {
+   "from": 3.8,
+   "to": 5.4,
+   "words": "OpenAI calls it Skydive.",
+   "picture": "a laptop hangs under a parachute",
+   "hero": "laptop with parachute",
+   "colour": "red",
+   "source": "scanned laptop, own parachute",
+   "cause": "it falls",
+   "changes": [
+    4.2,
+    4.7
+   ],
+   "size": 0.8
+  },
+  {
+   "from": 5.2,
+   "to": 6.6,
+   "words": "It needs their Pro plan.",
+   "picture": "an old till prints $100",
+   "hero": "till",
+   "colour": "cream",
+   "source": "scanned model",
+   "cause": "the till rings",
+   "changes": [
+    5.8,
+    6.1
+   ],
+   "size": 0.7
+  },
+  {
+   "from": 6.5,
+   "to": 7.75,
+   "words": "This one is free!",
+   "picture": "a hammer flattens the till, a $0 tag pops up",
+   "hero": "$0 tag",
+   "colour": "green",
+   "source": "scanned hammer, drawn tag",
+   "cause": "the hammer",
+   "changes": [
+    6.6,
+    6.92,
+    7.1
+   ],
+   "size": 0.86
+  },
+  {
+   "from": 7.66,
+   "to": 8.95,
+   "words": "It's called Opensky.",
+   "picture": "the real icon, big",
+   "hero": "app icon",
+   "colour": "blue",
+   "source": "real icon",
+   "cause": "it turns to us",
+   "changes": [
+    7.9,
+    8.15
+   ],
+   "size": 0.6
+  },
+  {
+   "from": 8.75,
+   "to": 10.7,
+   "words": "Say, open my downloads. Done.",
+   "picture": "the sentence is written, the folder opens, a tick",
+   "hero": "folder window",
+   "colour": "many",
+   "source": "real app bar, drawn folder",
+   "cause": "the words",
+   "changes": [
+    9.19,
+    9.6,
+    9.9,
+    10.25
+   ],
+   "size": 0.9
+  },
+  {
+   "from": 10.5,
+   "to": 13.5,
+   "words": "Ask about a product...",
+   "picture": "shop page, camera, review, spoken answer",
+   "hero": "camera page",
+   "colour": "yellow",
+   "source": "real demo video of the project",
+   "cause": "the page scrolls away",
+   "changes": [
+    11.1,
+    11.5,
+    11.96,
+    12.5
+   ],
+   "size": 0.98
+  },
+  {
+   "from": 13.33,
+   "to": 15.3,
+   "words": "It has its own blue mouse, so you keep yours.",
+   "picture": "two solid pointers go their own way",
+   "hero": "two pointers",
+   "colour": "blue",
+   "source": "drawn model",
+   "cause": "they fly in",
+   "changes": [
+    13.6,
+    14.0,
+    14.66
+   ],
+   "size": 0.6
+  },
+  {
+   "from": 15.1,
+   "to": 18.0,
+   "words": "Before it sends, buys, or deletes, it asks you first.",
+   "picture": "its three real questions land, Allow is pressed",
+   "hero": "questions",
+   "colour": "navy",
+   "source": "real app prototype",
+   "cause": "cursor",
+   "changes": [
+    15.6,
+    16.05,
+    16.58,
+    17.16,
+    17.6
+   ],
+   "size": 0.88
+  },
+  {
+   "from": 17.84,
+   "to": 19.5,
+   "words": "Windows, Mac and Linux.",
+   "picture": "three desktops land",
+   "hero": "three desktops",
+   "colour": "blue",
+   "source": "real app prototype",
+   "cause": "they fall",
+   "changes": [
+    17.94,
+    18.46,
+    18.92
+   ],
+   "size": 0.95
+  },
+  {
+   "from": 19.36,
+   "to": 21,
+   "words": "Run it fully on your own computer,",
+   "picture": "setup page: private, 1.9 GB",
+   "hero": "setup page",
+   "colour": "navy",
+   "source": "real app prototype",
+   "cause": "rows lift out",
+   "changes": [
+    19.75,
+    20.3
+   ],
+   "size": 0.97
+  },
+  {
+   "from": 20.8,
+   "to": 22,
+   "words": "or use ChatGPT.",
+   "picture": "sign-in window, Approve is pressed",
+   "hero": "sign-in",
+   "colour": "white",
+   "source": "real app prototype",
+   "cause": "cursor",
+   "changes": [
+    21.28,
+    21.6
+   ],
+   "size": 0.92
+  },
+  {
+   "from": 21.86,
+   "to": 23.9,
+   "words": "One thing. Paid AI models cost extra.",
+   "picture": "a caution sign, then a bill",
+   "hero": "caution sign",
+   "colour": "yellow",
+   "source": "scanned model",
+   "cause": "it lands and rocks",
+   "changes": [
+    22.2,
+    22.42,
+    23.23
+   ],
+   "size": 0.8
+  },
+  {
+   "from": 23.75,
+   "to": 26.7,
+   "words": "Comment SKY, and I'll send you the real link.",
+   "picture": "a phone: comment, then the link arrives",
+   "hero": "phone",
+   "colour": "white",
+   "source": "drawn",
+   "cause": "typing",
+   "changes": [
+    24.16,
+    24.35,
+    24.72,
+    25.18
+   ],
+   "size": 0.75
+  }
+ ]
+}
