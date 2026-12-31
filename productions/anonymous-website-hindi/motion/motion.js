@@ -144,7 +144,7 @@ function init(timeline,anchors,afps){TL=timeline;AN=anchors||{};AFPS=afps||30;CU
 function reline(l,a,b){const w=$$(".w",l);gsap.set(w,{yPercent:118});tl.to(w,{yPercent:0,duration:.6,stagger:.03},a);tl.to(w,{yPercent:-118,duration:.24,ease:"power3.in"},b-.26)}
 
 /* seek + report what must be captured: per region a signature and a pixel box */
-const SPLIT=1345,PAD=64;
+const SPLIT=1412,PAD=64;
 function box(els,y0,y1){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const e of els){const q=e.getBoundingClientRect();if(!q.width&&!q.height)continue;a=Math.min(a,q.left);b=Math.min(b,q.top);c=Math.max(c,q.right);d=Math.max(d,q.bottom)}
   a=Math.floor(clamp(a-PAD,0,1080));c=Math.ceil(clamp(c+PAD,0,1080));b=Math.floor(clamp(b-PAD,y0,y1));d=Math.ceil(clamp(d+PAD,y0,y1));return c>a&&d>b?[a,b,c-a,d-b]:null}
 function seek(t){tl.seek(t,true);frameLabels(t);

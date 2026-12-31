@@ -8,7 +8,7 @@ def ck(n, ok, v, hard=True):
 J = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-show_streams", "-show_format", "-of", "json", f], capture_output=True, check=True).stdout); v = next(s for s in J["streams"] if s["codec_type"] == "video"); a = next((s for s in J["streams"] if s["codec_type"] == "audio"), None)
 pl, NF = F.plan(); part = "--part" in sys.argv; d = float(J["format"]["duration"]); n = int(v["nb_read_packets"])
 ck("resolution", (v["width"], v["height"]) == (1080, 1920), f"{v['width']}x{v['height']}"); ck("fps", v["r_frame_rate"] == "60/1" and v["avg_frame_rate"] == "60/1", v["r_frame_rate"] + " avg " + v["avg_frame_rate"])
-ck("frames", part or n == NF, f"{n} (want {NF})"); ck("duration", part or abs(d - 56.47) < .03, f"{d:.3f} s")
+ck("frames", part or n == NF, f"{n} (want {NF})"); ck("duration", part or abs(d - NF / 60) < .03, f"{d:.3f} s")
 ck("codec", v["codec_name"] == "h264" and v["profile"] == "High" and v["pix_fmt"] == "yuv420p", f"{v['codec_name']} {v['profile']} {v['pix_fmt']} level {v['level']}"); ck("colour tags", all(v.get(k) == "bt709" for k in ("color_space", "color_transfer", "color_primaries")), f"{v.get('color_space')}/{v.get('color_transfer')}/{v.get('color_primaries')} {v.get('color_range')}")
 ck("size", True, f"{os.path.getsize(f) / 1e6:.1f} MB, video {int(v['bit_rate']) / 1e6:.1f} Mb/s"); h = open(f, "rb").read(200000); ck("faststart", b"moov" in h, "moov in front" if b"moov" in h else "moov at end")
 ck("audio stream", bool(a) and a["codec_name"] == "aac" and a["sample_rate"] == "48000" and a["channels"] == 2, a and f"{a['codec_name']} {a['sample_rate']} {a['channels']}ch {int(a['bit_rate']) // 1000} kb/s")

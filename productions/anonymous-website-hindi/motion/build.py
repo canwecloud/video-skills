@@ -7,6 +7,7 @@ h = h[:i] + '''const REP=[[["सौ","percent"],"100%"],[["CanWe","dot","space."
 const KEY=/नाम|phone|पता|^Private|चार|domain|WHOIS|server|CDN|IP|trackers|analytics|ID|photos|location|metadata|onion|Tor|100%|हक़|license|follow|@canwe/;''' + h[j:]
 h = h.replace("/* Undersea cables:", "/* Private website:")
 a = t.index("function frameMeter"); b = t.index("/* seek + report"); t = (t[:a] + t[b:]).replace("frameMeter(t);", "")
+t = t.replace("SPLIT=1345", "SPLIT=1412")                      # captions sit lower here, below the objects
 open(D + "/motion.js", "w", encoding="utf-8").write(h + open(D + "/film.js", encoding="utf-8").read() + t)
 p = D + "/index.html"; s = open(p, encoding="utf-8").read()
 if ".v{" not in s: open(p, "w", encoding="utf-8").write(s.replace(".o{color:var(--o)}", ".o{color:var(--o)}.v{color:#D9A5FF}"))
