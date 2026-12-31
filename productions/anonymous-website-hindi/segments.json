@@ -1,0 +1,11 @@
+[
+{"id":"s1","speed":1.05,"tts":"आपकी website... आपका नाम, phone number और पता, सब बता सकती है!","en":"Your website can give away your name, phone number and address!"},
+{"id":"s2","speed":1.05,"tts":"Private website चाहिए? तो बस ये चार काम करो।","en":"Want a private website? Just do these four things."},
+{"id":"s3","speed":1.05,"tts":"पहला, domain. WHOIS privacy on करो, ताकि public को आपकी details ना दिखें।","en":"One, the domain. Turn on WHOIS privacy so the public can't see your details."},
+{"id":"s4","speed":1.05,"tts":"दूसरा, server. Website को CDN के पीछे रखो, ताकि असली server का IP छुपा रहे।","en":"Two, the server. Put the site behind a CDN so the real server IP stays hidden."},
+{"id":"s5","speed":1.05,"tts":"तीसरा, trackers. एक ही analytics ID... आपकी सारी websites को आपस में जोड़ सकती है। उसे हटाओ!","en":"Three, trackers. One shared analytics ID can link all your websites together. Remove it!"},
+{"id":"s6","speed":1.05,"tts":"चौथा, photos. इनमें आपकी location छुपी हो सकती है। Upload से पहले metadata साफ़ करो।","en":"Four, photos. Your location can be hidden inside. Clean the metadata before upload."},
+{"id":"s7","speed":1.05,"tts":"और ज़्यादा privacy चाहिए? तो onion site बनाओ। ना domain खरीदना, ना server का IP दिखता है। बस ये Tor browser में ही खुलती है।","en":"Want even more privacy? Make an onion site: no domain to buy, no visible server IP. It only opens in Tor Browser."},
+{"id":"s8","speed":1.05,"tts":"पर याद रखो... सौ percent anonymous कुछ नहीं होता। और privacy आपका हक़ है, गलत काम का license नहीं!","en":"But remember, nothing is 100% anonymous. And privacy is your right, not a licence to do wrong."},
+{"id":"s9","speed":1.05,"tts":"सबसे पहले क्या ठीक करोगे? Comment में बताओ, और follow करो CanWe dot space.","en":"What will you fix first? Tell us in the comments, and follow CanWe.space."}
+]

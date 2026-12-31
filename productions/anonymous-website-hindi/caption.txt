@@ -1,0 +1,19 @@
+आपकी website आपका नाम, phone number और पता बता सकती है! 😳🔓
+
+Private website के 4 काम 👇
+1️⃣ Domain: WHOIS privacy ON करो
+2️⃣ Server: CDN के पीछे रखो, असली IP छुपाओ
+3️⃣ Trackers: एक ही Analytics ID हर site पर मत लगाओ
+4️⃣ Photos: upload से पहले metadata (location) हटाओ
+
+🧅 Extra privacy? Onion site: ना domain खरीदना, ना server IP दिखता है। खुलती सिर्फ़ Tor Browser में है।
+
+⚠️ 100% anonymous कुछ नहीं होता। Registrar और hosting company को आपकी details पता हो सकती हैं। Privacy आपका हक़ है, गलत काम का license नहीं।
+
+सबसे पहले क्या ठीक करोगे? Comment में 1, 2, 3 या 4 लिखो 👇
+Save कर लो, काम आएगा 🔖
+Follow @canwe.space
+
+(Video में नाम, number और IP नकली हैं। Sources: Tor Project, ICANN, Bellingcat)
+
+#privacy #onlineprivacy #cybersecurity #website #webdevelopment #torbrowser #whois #techinhindi #hinditech #techtips #blender3d #canwespace #reelsindia

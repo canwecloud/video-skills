@@ -4,7 +4,7 @@ import bpy, sys, json, math, random, os, time
 import numpy as np
 from mathutils import Vector, Matrix, noise
 from bpy_extras.object_utils import world_to_camera_view
-HERE=os.path.dirname(os.path.abspath(__file__)); TL=json.load(open(HERE+"/timeline.json")); FPS=30
+HERE=os.path.dirname(os.path.abspath(__file__)); TL=json.load(open(os.environ.get("REEL",HERE)+"/timeline.json")); FPS=30
 SEG={s["id"]:s for s in TL["segs"]}
 def word(s,w,n=0): return [x for x in SEG[s]["words"] if x[0].startswith(w)][n][1]
 st=[s["start"] for s in TL["segs"]]
