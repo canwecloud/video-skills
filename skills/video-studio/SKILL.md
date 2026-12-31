@@ -44,9 +44,9 @@ Everything else, with limits and licences: `references/tools.md`. More installab
 - `raceAt(t, values, {start, seconds})` - bars that grow together, winner last
 - `bendLens(element, {w, h})` - glass that bends a copy of the background
 
-For many small moves in a row, use an anime.js timeline with `autoplay: false` and `tl.seek(t * 1000)`, as in `src/alive.js`. For a Lottie file, load it with `autoplay: false` and call `goToAndStop(t * 1000)`.
+For many small moves in a row, use an anime.js timeline with `autoplay: false` and `tl.seek(t * 1000)`, as in `src/alive.js`. For split text, shape morphs, drawn lines or a move along a curve, use a paused GSAP timeline and `tl.time(t)`, as in `src/gsap.js`; keep `force3D: false`, or the text edges change between frames. For a Lottie file, load it with `autoplay: false` and call `goToAndStop(t * 1000)`.
 
-Copy `src/demo.jsx` (cards), `src/chart.js` (bar chart) or `src/alive.js` (anime.js) to start a new scene. Headlines use Clash Display, small text General Sans. Set the times from the voice's word timings, then:
+Copy `src/demo.jsx` (cards), `src/chart.js` (bar chart) `src/alive.js` (anime.js) or `src/gsap.js` (GSAP) to start a new scene. Headlines use Clash Display, small text General Sans. Set the times from the voice's word timings, then:
 
     scripts/setup.sh ui-kit
     cd ui-kit && node render.cjs out.mp4 --at 1,3      # stills

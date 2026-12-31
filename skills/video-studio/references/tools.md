@@ -1,6 +1,6 @@
 # All tools
 
-Checked 30 Dec 2026. "Works" means it was installed and rendered here, in a cloud machine without a graphics card.
+Checked 30 and 31 Dec 2026. "Works" means it was installed and rendered here, in a cloud machine without a graphics card.
 
 ## Video
 
@@ -22,6 +22,9 @@ Checked 30 Dec 2026. "Works" means it was installed and rendered here, in a clou
 | 3b1b/manim | MIT | Not included: only for maths scenes |
 | ahujasid/mcp-for-blender | GPL-3.0 | Needs Blender on your own computer |
 | Comfy-Org/ComfyUI | GPL-3.0 | Needs a graphics card |
+| Lightricks/LTX-2 (LTX-2.5) | Weights have their own terms, not checked | Needs a graphics card. Its makers recommend it over the older LTX-Video repo |
+| Wan-Video/Wan2.1 | Apache-2.0 | Needs a graphics card: the small model wants about 8 GB and makes 5 s at 480p |
+| Tencent-Hunyuan/HunyuanVideo | Own licence, not valid in the EU, UK or South Korea | Needs a graphics card. Not used |
 | jamiepine/voicebox | MIT, OmniVoice weights non-commercial | Desktop app |
 | ACE-Music/ACE-Step-1.5 | MIT | Graphics card recommended |
 | Forward-Future/scarlet | MIT | Desktop app, for long recordings of a person talking |
@@ -41,6 +44,7 @@ Checked 30 Dec 2026. "Works" means it was installed and rendered here, in a clou
 | DavidHDev/react-bits | MIT + Commons Clause | Idea only: our own moving words. Do not commit its components, even ported |
 | imskyleen/animate-ui | MIT + Commons Clause | Idea only: our own switches. Do not commit its components |
 | juliangarnier/anime | MIT | Direct: timeline in `src/alive.js` |
+| greensock/GSAP | Own "no charge" licence, commercial use allowed | Direct: split text, shape morphs, drawn lines and curved paths in `src/gsap.js` |
 | airbnb/lottie-web | MIT | Installed in `ui-kit`, not tried with a real file yet |
 | cabralorenzo/bencho | MIT, some blocks paid | Its 30 sounds are in use through `ui-sounds`. Blocks not used |
 | legions-developer/evilcharts | MIT | Idea only: our own bar chart |
@@ -61,6 +65,9 @@ Checked 30 Dec 2026. "Works" means it was installed and rendered here, in a clou
 |---|---|---|
 | csdjk/GameDev-AI | MIT | Works through `vfx`: water slash plus 13 of 16 others tried. `lava-flow`, `rose-shafts` and `vfx-dark-lightning` were too slow without a graphics card. Effects with a character load a model whose licence is not stated |
 | motion-canvas/motion-canvas | MIT | Not added: same job as Remotion |
+| pmndrs/react-three-fiber | MIT | In use by `video-render-engine` |
+| theatre-js/theatre | Apache-2.0 | Not added: last update August 2024, and its editor needs a person at the screen |
+| BabylonJS/Babylon.js | Apache-2.0 | Not added: same job as three.js |
 | remotion-dev/skills | Not stated on GitHub | Not added: official guides for `video-render-engine` |
 | ManimCommunity/manim | MIT | Not added: only for maths scenes |
 | jonobr1/two.js, konvajs/konva, jeremyckahn/shifty, franciscop/ola | MIT | Not added: anime.js and Motion cover them |
