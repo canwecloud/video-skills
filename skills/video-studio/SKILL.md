@@ -33,6 +33,20 @@ Everything else, with limits and licences: `references/tools.md`. More installab
 
 **Kits** come as .zip files from their makers and are not stored here. Install the ones you have with `scripts/kits.sh --link FILE.zip`. All kits compared: `references/kits.md`.
 
+## Default stack for a new @0tech.ai reel
+
+One look, several engines. Use each for its own job, all moved by the same `seek(t)`:
+
+| Part | Engine |
+|---|---|
+| 3D room, product, Zero the robot, glass | Three.js through `../pbr-studio` |
+| Headlines, shape morphs, drawn lines, curved paths | GSAP, `ui-kit/src/gsap.js` |
+| Springs, rolling numbers, cards | Motion and number-flow, `ui-kit/src/kit.js` |
+| Many small moves in a row | anime.js, `ui-kit/src/alive.js` |
+| Final MP4 | `ui-kit/render.cjs`, which uses FFmpeg |
+
+Every new reel uses GSAP for at least the hook headline and one shape morph. Leave an engine out if the story has no job for it. Voice: `clean_voice.py` and `"clear": true`.
+
 ## UI kit
 
 `ui-kit/src/kit.js` gives motion that depends only on time, so any frame can be drawn on its own:
@@ -46,7 +60,7 @@ Everything else, with limits and licences: `references/tools.md`. More installab
 
 For many small moves in a row, use an anime.js timeline with `autoplay: false` and `tl.seek(t * 1000)`, as in `src/alive.js`. For split text, shape morphs, drawn lines or a move along a curve, use a paused GSAP timeline and `tl.time(t)`, as in `src/gsap.js`; keep `force3D: false`, or the text edges change between frames. For a Lottie file, load it with `autoplay: false` and call `goToAndStop(t * 1000)`.
 
-Copy `src/demo.jsx` (cards), `src/chart.js` (bar chart) `src/alive.js` (anime.js) or `src/gsap.js` (GSAP) to start a new scene. Headlines use Clash Display, small text General Sans. Set the times from the voice's word timings, then:
+Copy `src/demo.jsx` (cards), `src/chart.js` (bar chart), `src/alive.js` (anime.js) or `src/gsap.js` (GSAP) to start a new scene. Headlines use Clash Display, small text General Sans. Set the times from the voice's word timings, then:
 
     scripts/setup.sh ui-kit
     cd ui-kit && node render.cjs out.mp4 --at 1,3      # stills
