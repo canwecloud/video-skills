@@ -31,7 +31,8 @@ def poly(pts, col, m=None):
 HOLE, ICON, BAR, LAP, PTR, CLICK, APPLE = (662, 886), (540, 862, 540), (121, 638, 86), (521, 1235), (440, 950), (868, 1380), (319.8, 1034.45)
 def d(t, n): return t - CUT[n]
 def hole(im, _c={}):                                                       # the picture with the inside of the 0 cut out
-    k = im.shape[1] / 1080; x, y = int(HOLE[0] * k), int(HOLE[1] * k); g = im[..., :3].astype(np.uint8).copy(); m = np.zeros((g.shape[0] + 2, g.shape[1] + 2), np.uint8); cv2.floodFill(g, m, (x, y), 0, (26,) * 3, (26,) * 3, 4 | cv2.FLOODFILL_MASK_ONLY | (255 << 8)); q = cv2.dilate(m[1:-1, 1:-1], np.ones((3, 3))); q = cv2.GaussianBlur(q, (0, 0), .8).astype(np.float32) / 255; return im * (1 - q[..., None])
+    k = im.shape[1] / 1080; x, y = int(HOLE[0] * k), int(HOLE[1] * k); g = (im[..., 2] < 150).astype(np.uint8); _, lab = cv2.connectedComponents(g, connectivity=4)    # the white ring of the 0 is the border
+    q = (lab == lab[y, x]).astype(np.uint8) * 255; assert 0 < lab[y, x] and q.mean() < 12, q.mean(); q = cv2.GaussianBlur(cv2.dilate(q, np.ones((3, 3))), (0, 0), .8).astype(np.float32) / 255; return im * (1 - q[..., None])
 def part(im, y0, y1): k = im.shape[1] / 1080; o = np.zeros_like(im); a, b = int(y0 * k), int(y1 * k); o[a:b] = im[a:b]; return o
 def pick(t, f):
     """which pictures, before motion: fixed for one output frame"""
@@ -77,8 +78,9 @@ HAZ = None
 def draw(name, im, t):
     if name.startswith("old:"):
         n = name[4:]
-        if n == "down": return None
+        if n == "down" or d(t, n) >= .235: return None                     # never longer than its mask
         m, c = np.eye(3), None
+    elif name == "local" and d(t, name) < -.08: return None                # hidden until the logo fills the screen
     else: m, c = place(name, t)
     return m, c
 def over(dst, s): a = s[..., 3:] / 255; dst *= 1 - a; dst += s[..., :3]; return dst
@@ -132,9 +134,9 @@ def frame(f):
         g = 0
         for nm, im in L:
             q = [draw(nm, im, u) for u in (t - h, t + h)]
-            if q[0] is None: continue
+            if None in q: continue
             a, b = (m @ corners for m, _ in q); a, b = a[:2] / a[2], b[:2] / b[2]; vis = (abs(a[1] - 960) < 2200).any(); g = max(g, np.hypot(*(a - b)).max() if vis else 0)
-        ex = any(-.13 < d(t, k) < .25 for k in ("sys", "extra")); n = int(np.clip(g * Z / 8, 1, 48)) if g > 2 else 1; n = max(n, 6 if ex else 1); n = max(n, 5 if -.22 < d(t, "ptr") < .4 else 1)
+        ex = any(-.13 < d(t, k) < .25 for k in ("sys", "extra")); n = int(np.clip(g * Z / 8, 1, 48)) if g > 2 else 1; n = max(n, 16 if ex else 1, 16 if -.22 < d(t, "ptr") < .4 else 1, 32 if -.16 < d(t, "logo") < .05 or -.16 < d(t, "local") < .02 else 1)
     acc = np.zeros((H, W, 3), np.float32)
     for j in range(n):
         u = t + ((j + .5) / n - .5) * 2 * h if n > 1 else t; fr = bg.copy(); S = shake(u); Q = []
