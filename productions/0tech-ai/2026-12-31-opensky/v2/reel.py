@@ -10,6 +10,7 @@ T = _P()
 W = json.load(open(H + "/words.json")); END = 26.7
 w = lambda s, n=1: [q["start"] for q in W if "".join(c for c in q["text"].lower() if c.isalnum()) == s][n - 1]
 arr = lambda t, a, d=.3, e=back: ris(t, a - d - .06, d, e)            # finished just before the word
+grow = lambda p, k: 0 if p <= 0 else k + (1 - k) * p                    # a cut-out lifts off at its own size, never from a dot
 sin, pi = math.sin, math.pi; bmp = lambda t, a, d=.2: sin(pi * cl((t - a) / d)); on = lambda t, a, b=99: 1 if a <= t < b else 0
 talk, uses, sky, needs, pro, this, free, name = w("you"), w("uses"), w("openai"), w("it", 2), w("pro"), w("this", 2), w("free"), w("its", 1)
 say, dl, done, ask, prod, finds, rev, tells, own, before = w("say"), w("downloads"), w("done"), w("ask"), w("product"), w("finds"), w("reviews"), w("tells"), w("it", 4), w("before")
@@ -35,7 +36,7 @@ def desk():                                                    # the real app: i
     S = screen(T + "desk2.png", 9.7, at(540, 1040), (0, 0, 0), r=.3, thick=.16, par=g); q = uses - .1
     B = bar("listen", 8.2, S.p(.5, .16, -1.2), par=S.g); A(B.g, lambda t: dict(loc=(0, 0, .06 * sin(t * 22)), s=ris(t, talk + .12, .25, back) * on(t, 0, q) + 0))
     C = bar("reading", 7.6, S.p(.5, .06, -1.2), par=S.g); A(C.g, lambda t: dict(s=on(t, q) * (1 + .12 * bmp(t, q, .2))))
-    R = piece(S, (.075, .466, .915, .551), up=.6, k=1.08, r=.16); A(R.g, lambda t: dict(s=ris(t, uses + .42, .2, back)))
+    R = piece(S, (.075, .466, .915, .551), up=.6, k=1.08, r=.16); A(R.g, lambda t: dict(s=grow(ris(t, uses + .42, .2, back), .92)))
     p = empty(S.p(.70, .53, -1.5), par=S.g); arrow("#2f7bff", .028, p); A(p, lambda t: dict(loc=(6 * (1 - ris(t, q, .5, sm)), 0, -6 * (1 - ris(t, q, .5, sm))), s=(1 - .15 * bmp(t, uses + .4, .2)) * on(t, q)))
 @st(CUT[2] - 1e-4, CUT[3] - 1e-4)
 def dive():                                                    # a computer under a parachute
@@ -64,14 +65,14 @@ def downloads():                                               # the sentence is
     out = lambda t: ris(t, ask - .16, .24, ei); g = empty(); T1 = (w("open"), w("my") + .2)
     for n, a, b in (("say0", 0, T1[0]), ("say1", T1[0], T1[1]), ("say2", T1[1], done - .03), ("done", done - .03, 99)): B = bar(n, 9.4 if n != "done" else 7.6, at(540, 640, -.8), (0, 0, 4), par=g); A(B.g, lambda t, a=a, b=b: dict(s=on(t, a, b) * (1 + .07 * bmp(t, a, .16))))
     S = screen(T + "win.png", 9.0, at(540, 1130), (0, 0, -5), par=g); A(S.g, lambda t: dict(loc=(0, 0, -17 * (1 - ris(t, dl + .06, .34, back))), rot=(0, 0, 3 * (t - dl)), s=on(t, dl)))
-    Q = piece(S, (.03, .19, .335, .56), up=.7, k=1.12, r=.3); A(Q.g, lambda t: dict(s=ris(t, done, .2, back)))
+    Q = piece(S, (.03, .19, .335, .56), up=.7, k=1.12, r=.3); A(Q.g, lambda t: dict(s=grow(ris(t, done, .2, back), .89)))
 @st(CUT[6] - 1e-4, CUT[7] - 1e-4)
 def shop():                                                    # real demo by the project: the page, the review, the answer
     a2 = finds + .04; g = empty()
     S = screen(T + "shop1.png", 9.8, at(540, 960), (0, 0, 5), par=g, crop=(0, .125, .995, .955), r=.3); A(S.g, lambda t: dict(loc=(0, 0, 20 * ris(t, a2 - .1, .26, ei)), rot=(0, 0, -5 * (t - ask))))
-    C = screen(T + "shop1.png", 5.4, S.p(.40, .66, -.7), (0, 0, 0), r=.3, crop=(.215, .50, .525, .955), par=S.g); A(C.g, lambda t: dict(s=arr(t, prod, .22)))
+    C = screen(T + "shop1.png", 5.4, S.p(.40, .66, -.7), (0, 0, 0), r=.3, crop=(.215, .50, .525, .955), par=S.g); A(C.g, lambda t: dict(s=grow(arr(t, prod, .22), .56)))
     R = screen(T + "shop2.png", 9.8, at(540, 1130), (0, 0, -4), r=.3, par=g); A(R.g, lambda t: dict(loc=(0, 0, -18 * (1 - ris(t, a2 - .08, .34, back))), rot=(0, 0, 3 * (t - rev)), s=on(t, a2 - .1)))
-    Q = screen(T + 'shop2.png', 9.7, R.p(.5, .66, -.8), (0, 0, 0), r=.3, crop=(.025, .435, .625, .70), par=R.g); A(Q.g, lambda t: dict(s=arr(t, rev, .2)))
+    Q = screen(T + 'shop2.png', 9.7, R.p(.5, .66, -.8), (0, 0, 0), r=.3, crop=(.025, .435, .625, .70), par=R.g); A(Q.g, lambda t: dict(s=grow(arr(t, rev, .2), .6)))
     B = screen(T + "answer.png", 9.6, at(540, 740, -1.6), (0, 0, 3), r=.56, thick=.08, par=g); A(B.g, lambda t: dict(loc=(0, 0, 0), s=arr(t, tells + .1, .26)))
 @st(CUT[7] - 1e-4, CUT[8] - 1e-4)
 def pointers():                                                # two pointers, each goes its own way
@@ -84,12 +85,12 @@ def asks_():                                                   # its real questi
     for i, (n, a, x, z, r) in enumerate((("ask-send", sends, 540, 830, -4), ("ask-pay", buys, 560, 1050, 3), ("ask-delete", dels, 530, 1270, -2))):
         S = screen(T + n + ".png", 8.6, at(x, z, -i * .7), (0, r, 0), r=.62, thick=.08, sh=.65)
         A(S.g, lambda t, i=i, a=a: dict(loc=((-15, 15, 0)[i] * out(t), 0, -17 * ((1 - arr(t, a, .28)) if i else 0) - (18 * out(t) if i == 2 else 0) - (.4 * hold(t) if i == 2 else 0)), rot=(0, (2 * hold(t) if i == 2 else 0), 0), s=(1 + .1 * hold(t) if i == 2 else 1 - .12 * hold(t)) if i == 0 or t > a - .45 else 0))
-        if i == 2: Q = piece(S, (.505, .50, .955, .73), up=.5, r=.5, k=1.12); A(Q.g, lambda t: dict(loc=(0, .3 * bmp(t, first + .06, .18), 0), s=arr(t, asks + .06, .2))); ink(S, .80, .64, asks, first + .06)
+        if i == 2: Q = piece(S, (.505, .50, .955, .73), up=.5, r=.5, k=1.12); A(Q.g, lambda t: dict(loc=(0, .3 * bmp(t, first + .06, .18), 0), s=grow(arr(t, asks + .06, .2), .89))); ink(S, .80, .64, asks, first + .06)
 @st(CUT[9] - 1e-4, CUT[10] - 1e-4)
 def systems():
-    for i, (n, a, x, z, r) in enumerate((("oswin", win, 470, 720, -4), ("osmac", mac, 610, 1030, 3), ("oslin", lin, 480, 1340, -2))):
-        S = screen(T + n + ".png", 8.3, at(x, z, -i * .5), (0, r, 0), r=.55, thick=.55, sh=.65)
-        A(S.g, lambda t, i=i, a=a: dict(loc=(0, -14 * (1 - arr(t, a + .05, .26, ei)) if i else 0, 0), rot=(0, 0, (1, -1, 1)[i] * (12 - 9 * ris(t, a - .1, 1.2, eo))), s=on(t, a - .3) if i else 1))
+    for i, (n, a, x, z, r) in enumerate((("oswin", win, 470, 690, -2), ("osmac", mac, 610, 1030, 3), ("oslin", lin, 480, 1372, -2))):
+        S = screen(T + n + ".png", 8.2, at(x, z, -.5), (0, r, 0), r=.55, thick=.55, sh=.65)
+        A(S.g, lambda t, i=i, a=a: dict(loc=((0, 15, -15)[i] * (1 - arr(t, a + .05, .3)), 0, 0), rot=(0, 0, 7 - 4 * ris(t, a - .1, 1.2, eo)), s=on(t, a - .34) if i else 1))
 @st(CUT[10] - 1e-4, CUT[11] - 1e-4)
 def local():                                                   # the real setup page, cut exactly on its own edges
     B = lambda x0, y0, x1, y1: (x0 / 872, y0 / 782, x1 / 872, y1 / 782)
@@ -98,12 +99,12 @@ def local():                                                   # the real setup 
 @st(CUT[11] - 1e-4, CUT[12] - 1e-4)
 def gpt():
     S = screen(T + "chatgpt.png", 9.2, at(540, 1010), (0, 0, -4), r=.34, thick=.16, crop=(201.5 / 872, 200.5 / 782, 669.5 / 872, 581 / 782)); A(S.g, lambda t: dict(rot=(0, 0, 4 * (t - orr))))
-    Q = screen(T + 'chatgpt.png', 8.1, S.p((436 - 201.5) / 468, (464.5 - 200.5) / 380.5, -.5), (0, 0, 0), r=.49, crop=(244.5 / 872, 441.5 / 782, 627.5 / 872, 487.5 / 782), par=S.g); c = w("chatgpt"); A(Q.g, lambda t: dict(loc=(0, .3 * bmp(t, c + .3, .16), 0), s=arr(t, c, .2))); ink(S, .7, .68, c - .1, c + .3)
+    Q = screen(T + 'chatgpt.png', 8.1, S.p((436 - 201.5) / 468, (464.5 - 200.5) / 380.5, -.5), (0, 0, 0), r=.49, crop=(244.5 / 872, 441.5 / 782, 627.5 / 872, 487.5 / 782), par=S.g); c = w("chatgpt"); A(Q.g, lambda t: dict(loc=(0, .3 * bmp(t, c + .3, .16), 0), s=grow(arr(t, c, .2), .93))); ink(S, .7, .68, c - .1, c + .3)
 @st(CUT[12] - 1e-4, CUT[13] - 1e-4)
 def extra():                                                   # caution sign, then the bill for the paid model
     out = lambda t: 0; f = at(330, 1400, .5); g = empty(f); obj("WetFloorSign_01", 8.0, (0, 0, 0), (8, 0, 24), par=g);
     A(g, lambda t: dict(loc=(2.0 * (1 - ris(t, paid - .25, .25, sm)), 0, 0), rot=(0, 5 * sin(26 * (t - one)) * math.exp(-7 * max(0, t - one)), 0)))
-    R = screen(T + "r2.png", 5.6, at(730, 1010, -1.2), (0, 4, -6), r=.12, thick=.05, crop=(0, 0, 1, 1)); A(R.g, lambda t: dict(loc=(12 * (1 - arr(t, paid + .05, .3)) + 14 * out(t), 0, 0), rot=(0, 0, 4 * (t - paid)), s=1 + .1 * bmp(t, cost, .25)))
+    R = screen(T + "r2.png", 4.9, at(745, 1010, -4.2), (0, 4, -6), r=.12, thick=.05, crop=(0, 0, 1, 1)); A(R.g, lambda t: dict(loc=(12 * (1 - arr(t, paid + .05, .3)) + 14 * out(t), 0, 0), rot=(0, 0, 4 * (t - paid)), s=1 + .1 * bmp(t, cost, .25)))
 def ph(n, a, b):
     @st(a, b)
     def f():

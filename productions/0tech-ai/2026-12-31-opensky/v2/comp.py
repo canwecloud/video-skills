@@ -28,7 +28,7 @@ def warp(im, m): k = im.shape[1] / 1080; A = np.diag([Z, Z, 1]) @ m @ np.diag([1
 def poly(pts, col, m=None):
     p = np.array(pts, float); p = (m @ np.c_[p, np.ones(len(p))].T).T if m is not None else np.c_[p, np.ones(len(p))]; im = np.zeros((H, W, 4), np.float32); cv2.fillPoly(im, [np.round(np.clip(p[:, :2] / p[:, 2:] * Z, -9000, 9000) * 16).astype(np.int32)], (*map(float, col), 255.), cv2.LINE_AA, 4); return im
 # ------------------------------------------------------------------ transitions: layers(t, frame) -> [(picture, matrix, mask or None)]
-HOLE, ICON, BAR, LAP, PTR, CLICK, APPLE = (662, 886), (540, 862, 540), (121, 638, 86), (521, 1235), (440, 950), (868, 1380), (318, 1034)
+HOLE, ICON, BAR, LAP, PTR, CLICK, APPLE = (662, 886), (540, 862, 540), (121, 638, 86), (521, 1235), (440, 950), (868, 1380), (319.8, 1034.45)
 def d(t, n): return t - CUT[n]
 def hole(im, _c={}):                                                       # the picture with the inside of the 0 cut out
     k = im.shape[1] / 1080; x, y = int(HOLE[0] * k), int(HOLE[1] * k); g = im[..., :3].astype(np.uint8).copy(); m = np.zeros((g.shape[0] + 2, g.shape[1] + 2), np.uint8); cv2.floodFill(g, m, (x, y), 0, (26,) * 3, (26,) * 3, 4 | cv2.FLOODFILL_MASK_ONLY | (255 << 8)); q = cv2.dilate(m[1:-1, 1:-1], np.ones((3, 3))); q = cv2.GaussianBlur(q, (0, 0), .8).astype(np.float32) / 255; return im * (1 - q[..., None])
