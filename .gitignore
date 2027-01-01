@@ -12,3 +12,5 @@ productions/*/audio/mix_raw.wav
 productions/*/audio/mix.wav
 
 productions/go.log
+
+productions/go*.log

@@ -1,0 +1,13 @@
+frames/
+dry/
+finish/cache/
+finish/graded.mkv
+finish/stills/
+motion/node_modules
+motion/overlay*
+motion/tail.js
+audio/mix.wav
+__pycache__/
+*.tmp
+mkmix.py
+fx.part
