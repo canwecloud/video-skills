@@ -172,7 +172,7 @@ CAMP,CAMQ=(1.28,-.95,2.48),(-.16,3.0,.98)
 def sh_hook():
     D=room(tube=.5); D["te"]=62; m,h,c=seat(); g,gs=ghost(); g.location=(-.95,3.55,0); g.rotation_euler=(0,.03,.9); d=dust(); quiet(); a,b=RNG["hook"]; w=w_("s1","कोई"); u=w_("s1","फिर")
     def tick(t):
-        d(t); D["rotor"].rotation_euler=(0,t*5.5,0); k=1. if t<u-.1 else .30 if t<w-.05 else .85; lights(D,t,k,.7); h.rotation_euler=(.10+.02*math.sin(t*.9),0,.05*math.sin(t*.6)); m.scale=(1,1,1+.004*math.sin(t*1.8))
+        d(t); D["rotor"].rotation_euler=(0,t*5.5,0); k=1. if t<u-.1 else .30 if t<w-.05 else .85; lights(D,t,k,1.55); h.rotation_euler=(.10+.02*math.sin(t*.9),0,.05*math.sin(t*.6)); m.scale=(1,1,1+.004*math.sin(t*1.8))
         gs(0. if t<w-.10 else .62+.38*sm(pr(t,w,b-.5)),t,.16); D["door"].rotation_euler=(0,0,.35+.5*sm(pr(t,0,b))); z=sm(pr(t,0,b)); look(lerp(Vector(CAMP),Vector((.95,-.35,2.28)),z),lerp(Vector(CAMQ),Vector((-.30,3.2,1.10)),z),27); ANCH["g"]=Vector((-.95,3.5,1.1)); ANCH["gt"]=Vector((-.95,3.5,1.98)); ANCH["gb"]=Vector((-.95,3.5,.12)); ANCH["m"]=Vector((DX,DY-.78,1.0))
     return tick
 def sh_case():
