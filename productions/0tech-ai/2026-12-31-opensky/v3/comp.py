@@ -80,7 +80,7 @@ def draw(name, im, t):
 def over(dst, s): a = s[..., 3:] / 255; dst *= 1 - a; dst += s[..., :3]; return dst
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32) / Z
 def clipmask(c):
-    if c[0] == "wipe": return np.clip(np.minimum(c[1] - xx, 66 - np.hypot(np.maximum(0, xx - c[1] + 66), yy - 640)) + 9999 * (xx < c[1] - 66) + 9999 * (yy > 735), 0, 1)
+    if c[0] == "wipe": return np.clip(np.minimum(c[1] - xx, 66 - np.hypot(np.maximum(0, xx - c[1] + 66), yy - 640)) + 9999 * (xx < c[1] - 66) + 9999 * (yy > 900), 0, 1)
     if c[0] == "roll": return np.clip(np.minimum(c[1] - yy, 30 - np.hypot(np.maximum(0, abs(xx - 540) - 462), np.maximum(0, yy - c[1] + 30))), 0, 1)
     if c[0] == "iris": return np.clip(c[1] - np.hypot(xx - CLICK[0], yy - CLICK[1]), 0, 1)
     if c[0] == "band": return np.clip(c[1] - (xx + .35 * (yy - 960)) - 150, 0, 1)
