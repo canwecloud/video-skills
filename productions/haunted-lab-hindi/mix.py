@@ -4,7 +4,7 @@ Stems for checking: --stems writes audio/mix_music.wav, mix_sfx.wav, mix_voice.w
 import json, wave, subprocess, re, sys, os
 import numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-SR = 48000; TARGET, CEIL = -14.0, -1.6                         # AAC adds a little peak, so the wav stays lower than -1
+SR = 48000; TARGET, CEIL = -14.0, -2.6                         # AAC adds a little peak, so the wav stays lower than -1
 tl = json.load(open("timeline.json", encoding="utf-8")); DUR = tl["dur"]; N = int(round(DUR * SR))
 segs = {s["id"]: s for s in tl["segs"]}; ST = [s["start"] for s in tl["segs"]]
 NAMES = ["hook", "case", "shape", "empty", "blade", "fan", "wave", "test", "end"]

@@ -11,7 +11,7 @@
     const e=el(`<div class=bx style="width:270px;height:640px;border:6px solid #ff3b30;box-shadow:0 0 26px #ff3b3080"></div>`,"","#hud",{});const p=anchor("gt",b-.4),q=anchor("gb",b-.4);if(p&&q){const h=q[1]-p[1]+70,w=h*.44;e.firstElementChild.style.cssText+=`;width:${w}px;height:${h}px`;e.style.left=(p[0]+q[0])/2-w/2+"px";e.style.top=p[1]-40+"px";show(e,W(1,"देख")+.05,b);for(let i=0;i<3;i++){tl.set(e,{opacity:0},W(1,"देख")+.18+i*.2);tl.set(e,{opacity:1},W(1,"देख")+.26+i*.2)}acc(W(1,"देख")+.05,"lockon","target box")}
   }
   { /* 2 case file */
-    const b=c[2]-.02;acc(c[1]+.28,"stamp","TRUE STORY");head([["*सच्ची* कहानी",112,"","y"],["नाट्य रूपांतरण",46,"sub"]],176,c[1]+.06,b);
+    const b=c[2]-.02;acc(c[1]+.28,"stamp","TRUE STORY");head([["*सच्ची* कहानी",112,"","y"]],190,c[1]+.06,b);{const e=el(`<div style="background:#14100ae8;border-radius:34px;padding:8px 34px;font-size:46px;line-height:1.4">नाट्य रूपांतरण</div>`,"","#hud",{top:"1010px"});e.style.display="block";e.style.left=(1080-e.offsetWidth)/2+"px";e.style.display="";show(e,c[1]+.5,b)}
   }
   { /* 3 the shape */
     const t=W(3,"ठंडा"),o=W(3,"आँख"),s=W(3,"grey"),b=c[3]-.02;say("ठंडा *पसीना*...",108,t-.1,o-.1,"c");acc(t,"cold","cold sweat");head([["आँख के *कोने* में...",92]],206,o-.06,s-.12);acc(o,"dread","something there");head([["एक *grey साया!*",108,"","r"]],200,s-.1,b);acc(s-.05,"scare","grey shape");
