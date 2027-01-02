@@ -21,8 +21,8 @@
 | orbit-reveal | 8 s space documentary intro | yes, full 8 s | wide only; as root Chrome needs a `--no-sandbox` wrapper |
 | ricksclips-style | inked cartoon history world | yes, 3 frames, 2 s a frame | MIT; setup also downloads another MIT project |
 | zeshflow-maps | satellite map and globe explainers | not run | needs map images from Esri: check their terms, credit them |
-| map-timeline | US map timeline (two copies uploaded, same files) | not run | fixed to one US map |
-| history-shorts-playbook | cartoon history with a free local voice | not run | Remotion, about 3 GB of downloads |
+| map-timeline | US map timeline (two copies uploaded, same files) | yes, in full, 2 January 2027 | fixed to one US map |
+| history-shorts-playbook | cartoon history with a free local voice | stills yes, voice not run | Remotion, about 3 GB of downloads |
 
 ## Not usable here
 

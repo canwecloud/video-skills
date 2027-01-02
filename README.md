@@ -11,6 +11,7 @@ Claude skills that turn a tech topic into a **finished, 3D-animated Marathi or H
 | [`repo-of-the-day`](skills/repo-of-the-day/SKILL.md) | Finds a rising GitHub repo, checks the facts, writes and renders an English reel |
 | [`true-tech-story`](skills/true-tech-story/SKILL.md) | 3D documentary shorts about true tech stories: hacks, outages, scams. 13 scenes, cut to the voice, no AI video credits |
 | [`pbr-studio`](skills/pbr-studio/SKILL.md) | 3D product look: a lit room, real wood, metal and fabric, refracting glass cards, blurred background, and a check for text that overlaps or is cut off |
+| [`video-catalog`](skills/video-catalog/SKILL.md) | One catalogue of 18 style kits (3D cutaways, paper collage, cartoon history, stickman, horror, maps, AI presenters): picks the kit for an idea and finds it on your computer. The kits themselves are not in this repo |
 | [`video-studio`](skills/video-studio/SKILL.md) | Installs and runs open-source video tools (explainer styles, cartoons, papercraft, line art, C++ 3D, video breakdown) a UI motion kit, and a review tool that scores finished videos |
 
 ## Install

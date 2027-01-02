@@ -31,7 +31,7 @@ description: Picks and runs the right open-source video tool for a job, and revi
 
 Everything else, with limits and licences: `references/tools.md`. More installable tools: `scripts/setup.sh --list`.
 
-**Kits** come as .zip files from their makers and are not stored here. Install the ones you have with `scripts/kits.sh --link FILE.zip`. All kits compared: `references/kits.md`.
+**Kits** come as .zip files from their makers and are not stored here. Install the ones you have with `scripts/kits.sh --link FILE.zip`. To choose between styles, use the `video-catalog` skill; older test notes: `references/kits.md`.
 
 ## Default stack for a new @0tech.ai reel
 
