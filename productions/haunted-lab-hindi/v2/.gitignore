@@ -11,3 +11,5 @@ motion/assets/fonts/
 *.log
 anchors/
 __pycache__/
+motion/seg/
+motion/list.txt
