@@ -138,7 +138,7 @@ def sh_case():
         e=spr(t,a-.14,7,6); put(fg,(-.25*(1-e),-.02,-2.2*(1-e)),1,0,.55*(1-e)-.02,0); hide(sp,t<s+.09)
         for ob,P,r,sc,t0 in PH: e=eo(pr(t,t0,t0+.26)); w=math.sin(t*30)*.03*math.exp(-9*max(0,t-t0-.26)); put(ob,P+Vector((1.5*(1-e)*(1 if P.x>0 else -1),-.8*(1-e),.5*(1-e))),sc,(.9+w*3)*(1-e)+w,r+1.1*(1-e)*(1 if P.x>0 else -1),0); hide(ob,t<t0)
         for o,t0 in SL: o.data.bevel_factor_end=max(.001,sm(pr(t,t0,t0+.30))); o.hide_render=t<t0
-        dn=pr(t,s-.22,s+.07)**2.2; up=sm(pr(t,s+.16,s+.55)); put(tool,(.16+.9*up,-.15-1.9*(1-dn)-2.1*up,-.55+.5*(1-dn)-.4*up),1,-.3*(1-dn)+.5*up,.16+.5*up,0); hide(tool,t>s+.56 or t<s-.3)
+        dn=pr(t,s-.22,s+.07)**2.2; up=sm(pr(t,s+.16,s+.55)); put(tool,(.16+.9*(1-dn)+1.7*up,-.15-.95*(1-dn)-1.0*up,-.55-.75*(1-dn)-.5*up),1,-.3*(1-dn)+.5*up,.16+.5*up,0); hide(tool,t>s+.56 or t<s-.3)
         sh=.030*math.exp(-9*max(0,t-s-.08))*math.sin(70*t)*(t>s+.08); lt.data.energy=190*(.88+.12*flick(t,2.)); lt.location.x=-1.1+.35*math.sin(t*1.6); d.location=(.1*math.sin(t*.6),0,.08*t%1*.3); z=sm(pr(t,a-.3,b+.2)); look(Vector((.95-1.25*z+sh,-3.1-.35*math.sin(math.pi*z),-.85+1.05*z+sh))+hand(t,.01),(.10-.06*z+sh,0,-.10+.10*z),36,roll=-.13+.17*z,focus=(0,-.03,.05),fstop=2.2)
     return tick
 def sh_shape():
@@ -252,13 +252,15 @@ if __name__=="__main__":
     for n in names:
         a,b=RNG[n]; F=list(range(math.ceil(a*FPS-1e-6),math.ceil(b*FPS-1e-6))); an={}
         if stl: F=[int(round(lerp(a,b,float(q))*FPS)) for q in stl.split(",")]
-        fn=lambda i:f"{OUT}/"+(f"{n}_{i:05d}.jpg" if stl else f"{i:05d}.jpg"); todo=set([i for i in F if stl or not os.path.exists(fn(i))]); todo&=set(F[pi::pn_])
+        hf=arg("--half",None)                                  # --half 2201-2261 : true frames at odd 1/60 s, for moves too fast to interpolate
+        if hf: u,v=map(int,hf.split("-")); F=[j for j in range(max(u,2*F[0]),min(v,2*F[-1])) if j%2]; an={}
+        fn=(lambda i:f"{OUT}/h{i:05d}.jpg") if hf else lambda i:f"{OUT}/"+(f"{n}_{i:05d}.jpg" if stl else f"{i:05d}.jpg"); todo=set([i for i in F if stl or not os.path.exists(fn(i))]); todo&=set(F[pi::pn_])
         if not todo and "--dry" not in sys.argv: continue
         tick=globals()["sh_"+n](); c=L_.S.cycles; c.use_light_tree=False; c.adaptive_threshold=.12; c.adaptive_min_samples=2; L_.S.world.cycles.sampling_method="NONE"; L_.S.render.threads_mode="FIXED"; L_.S.render.threads=int(arg("--threads","1")); t0=time.time()
         for i in F:
             dry="--dry" in sys.argv
             if not dry and i not in todo: continue
-            tick(i/FPS); bpy.context.view_layer.update(); an[i]={k:[round(c,4) for c in world_to_camera_view(L_.S,L_.CAM,Vector(v))] for k,v in ANCH.items()}
+            tick(i/(2*FPS) if hf else i/FPS); bpy.context.view_layer.update(); an[i]={k:[round(c,4) for c in world_to_camera_view(L_.S,L_.CAM,Vector(v))] for k,v in ANCH.items()}
             if not dry: L_.S.render.filepath=fn(i)+".part.jpg"; L_.S.frame_current=i; L_.S.cycles.seed=i; bpy.ops.render.render(write_still=True); os.replace(fn(i)+".part.jpg",fn(i))
         if "--dry" in sys.argv: os.makedirs(H2+"/anchors",exist_ok=True); json.dump(an,open(f"{H2}/anchors/{n}.json","w"))
         print(n,len(todo),"frames",round((time.time()-t0)/max(1,len(todo)),2),"s/frame",flush=True)
