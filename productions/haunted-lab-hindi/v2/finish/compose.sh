@@ -25,5 +25,5 @@ fi
 nice ffmpeg -hide_banner -loglevel warning -stats -y "${IN[@]}" -filter_complex "$FC" -map "[v]" -map 1:a -frames:v "$N" -t "$DUR" -r 60 \
   -c:v libx264 -preset "$PRESET" -profile:v high -level 4.2 -pix_fmt yuv420p -crf "$CRF" -maxrate 25M -bufsize 50M -g 120 -keyint_min 30 -bf 3 -aq-mode 3 -aq-strength 0.9 -psy-rd 1.0:0.1 \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 \
-  -c:a aac -b:a 256k -ar 48000 -movflags +faststart -metadata title="The haunted lab | @canwe.space" "$OUT"
+  -c:a aac -b:a 320k -ar 48000 -movflags +faststart -metadata title="The haunted lab | @canwe.space" "$OUT"
 ls -la "$OUT"
