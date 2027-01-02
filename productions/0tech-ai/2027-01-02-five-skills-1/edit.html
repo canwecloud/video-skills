@@ -35,7 +35,7 @@ window.init=async()=>{W=await(await fetch('words.json')).json();N=await(await fe
  const s=['one','two','three','four','five'].map((w,i)=>at(w,w=='one'?3:w=='five'?2:1)-.1),f=[at('it',2)-.12,at('it',3)-.12,at('it',5)-.12,at('a',6)-.12,at('your')-.1];T={s,f,end:at('skills',2)-.25,five:at('these')-.1,part:at('part')-.05,cost:at('the',3)-.1,and:at('and',2)-.1,fol:at('follow')-.12,com:at('comment')-.12};
  document.title=JSON.stringify(T);return T};
 // second inside each demo clip at reel time t; the good moment lands on the word
-const clipT=[t=>t-T.f[0]+.75,t=>t<15.1?t-T.f[1]+.1:1.6+1.7*sg(t,15.1,16.3),t=>t-T.f[2]+.1,t=>t-T.f[3]+.25,t=>t-at('ripped')+.95];
+const clipT=[t=>t-T.f[0]+.75,t=>t<15.1?t-T.f[1]+.1:1.6*(1-sg(t,15.1,16.1)),t=>t-T.f[2]+.1,t=>t-T.f[3]+.25,t=>t-at('ripped')+.95];
 async function demo(i,t){return pic(S[i].cl,Math.max(0,clipT[i](t)))}
 const thumb=[1.6,1.35,2.2,.7,1.25];
 window.render=async t=>{cv.clearRect(0,0,1080,1920);hide('#bdg','#num','#name','#by','#cmd','#chip');const ov=$('#over');ov.innerHTML='';let capY=1420;put($('#cap'),0,0);

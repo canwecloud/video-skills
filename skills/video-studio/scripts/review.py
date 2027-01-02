@@ -32,7 +32,7 @@ if snd:
     e = ff("-i", v, "-af", "ebur128=peak=true,silencedetect=noise=-42dB:d=0.6", "-f", "null", "-"); tail = e[e.rindex("Summary:"):]
     m["lufs"] = float(re.search(r"I:\s+(-?[\d.]+)", tail)[1]); m["true_peak_db"] = float(re.search(r"Peak:\s+(-?[\d.]+)", tail)[1]); m["silent_gaps"] = len(re.findall("silence_start", e))
 if a.words:
-    w = json.load(open(a.words)); m["words_a_minute"] = round(len(w) / (w[-1][2] - w[0][1]) * 60); m["voice_starts_s"] = round(w[0][1], 2)
+    w = [(x["text"], x["start"], x["end"]) if isinstance(x, dict) else x for x in json.load(open(a.words))]; m["words_a_minute"] = round(len(w) / (w[-1][2] - w[0][1]) * 60); m["voice_starts_s"] = round(w[0][1], 2)
 json.dump(m, open(f(out, "metrics.json"), "w"), indent=1); print(json.dumps(m, indent=1))
 bad = [msg for ok, msg in [
     (m["size"] == "1080x1920", "not 1080x1920"), (m["fps"] >= 30, "under 30 fps"), (snd, "no sound"),
