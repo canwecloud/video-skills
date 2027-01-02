@@ -1,0 +1,10 @@
+// node render.cjs still OUT "0 1.2 ..."   |   node render.cjs video OUT.mp4 DURATION [workers] (60 fps, no sound)
+const{chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const[mode,out,a,wk]=process.argv.slice(2),MT={'.html':'text/html','.json':'application/json','.ttf':'font/ttf','.png':'image/png','.jpg':'image/jpeg'};
+const srv=http.createServer((q,s)=>{const f=path.join(__dirname,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':MT[path.extname(f)]||'text/plain','Cache-Control':'max-age=999'});s.end(d)})}).listen(0,async()=>{
+ const b=await chromium.launch(),open=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${srv.address().port}/edit.html`);console.log(JSON.stringify(await p.evaluate(()=>init())));return p};
+ if(mode=='still'){const p=await open();fs.mkdirSync(out,{recursive:true});for(const t of a.split(' ')){await p.evaluate(t=>render(t),+t);await p.screenshot({path:`${out}/${(+t).toFixed(2).padStart(5,'0')}.jpg`,type:'jpeg',quality:88})}}
+ else{const n=Math.round(a*60),k=+(wk||3),seg=Math.ceil(n/k);await Promise.all([...Array(k).keys()].map(async i=>{const p=await open(),ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate','60','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','14','-threads','2','-pix_fmt','yuv420p',`${out}.${i}.mp4`]);
+  for(let f=i*seg;f<Math.min(n,(i+1)*seg);f++){await p.evaluate(t=>render(t),f/60);const d=await p.screenshot({type:'jpeg',quality:96});if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r));if(f%120==0)console.log(f,'/',n)}ff.stdin.end();await new Promise(r=>ff.on('close',r))}));
+  fs.writeFileSync(out+'.txt',[...Array(k).keys()].map(i=>`file '${path.resolve(out)}.${i}.mp4'`).join('\n'));execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',out+'.txt','-c','copy',out]);console.log('DONE',out)}
+ await b.close();srv.close()});

@@ -3,6 +3,8 @@
 Claude skills that turn a tech topic into a **finished, 3D-animated Marathi or Hindi Short**:
 **research → viral hook script → female AI voiceover → Remotion + three.js render → upload kit.**
 
+**Free skills from our reels:** [part 1](free-skills/part-1/README.md)
+
 | Skill | What it does |
 |---|---|
 | [`marathi-tech-content`](skills/marathi-tech-content/SKILL.md) | Marathi research, viral-hook scripts (12 formulas), Poorvi voice, scene plan, render |

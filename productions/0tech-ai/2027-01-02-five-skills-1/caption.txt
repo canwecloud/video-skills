@@ -1,0 +1,19 @@
+Freelancers can charge $1,000 for 1 minute of animation. These 5 AI skills build it with code. 🎬
+
+PART 1
+1. Fern Style: a true story becomes a dark 3D documentary (by @zeshflow)
+2. Exploded Machine: takes a machine apart and puts it back (by Marina, @itsmarinasid)
+3. Cutaway: opens a ship, a building, anything big (by Ariitor)
+4. Stickman: a full cartoon story in a 3D world
+5. Paper Collage: your hero gets ripped off the page (by Aygramm_)
+
+Every demo in this video was rendered with code. No AI video credits.
+
+⚠️ The skills are free. The AI that runs them can cost money. $1,000 is what some freelancers quote for a finished minute, not a promise of income. Clients pay for a good story.
+
+Follow @0tech.ai for part 2.
+Comment SKILLS and I'll send you all 5.
+
+Demo scenes come from the skills' own examples. Watch model: "Skeleton Watch" by vinish.dev, CC BY 4.0, modified.
+
+#ai #claude #aitools #animation #videoediting
