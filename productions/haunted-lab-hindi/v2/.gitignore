@@ -1,0 +1,13 @@
+frames/
+finish/cache/
+finish/*.mkv
+finish/stills/
+motion/renders/
+motion/node_modules/
+motion/.hyperframes/
+motion/assets/fonts/
+*.mov
+*.wav
+*.log
+anchors/
+__pycache__/
